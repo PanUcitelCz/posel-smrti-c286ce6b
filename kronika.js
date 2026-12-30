@@ -75,16 +75,174 @@ function url(type,id){
 function intro(heading,txt,k='Kronika remasteru'){
  return '<div class="intro"><span class="kicker">'+k+'</span><h1>'+heading+'</h1><p>'+txt+'</p></div>'
 }
+// Záběry napříč kapitolami. Za ID následuje délka klipu v sekundách,
+// svislý výřez na široké obrazovce a vodorovný výřez na telefonu v %.
+const heroShots=[
+ ['I-10a1',8,30,34],['I-10ad',8,33,45],['I-109b',8,32,55],['I-10ac',8,45,75],['I-10a3',8,36,61],
+ ['10eb',4,50,53],['10b5',8,43,60],['10c3',5,46,54],['10b3',8,50,57],
+ ['III-110f',4,10,54],['III-1114',4,24,64],['III-1112-noc',4,38,51],['III-1119',4,42,62],['III-111a',4,30,48],
+ ['IV-1227',4,7,77],['IV-12df',4,30,73],['IV-109b',4,30,51],['IV-137c',4,29,39],['IV-12ff',4,37,48],['IV-1224',4,45,29],
+ ['V-10ad',6,35,60],['V-10b8',6,24,40],['V-2092',6,38,53],['V-10ac',6,43,68],
+ ['VI-138c',6,42,55],['VI-13b2',6,44,55],['VI-11dd',6,29,50],['VI-1104',6,40,58]
+].map(([id,seconds,y,x])=>({data:scene(id),seconds,y,x}))
+const heroInterval=5000,comparisonInterval=15000
+let heroSession=null,heroPaused=false,heroSide='after',heroIndex=0
+for(let i=heroShots.length-1;i>0;i--){
+ const j=Math.floor(Math.random()*(i+1))
+ const swap=heroShots[i]
+ heroShots[i]=heroShots[j]
+ heroShots[j]=swap
+}
+const heroTitle=x=>numerals[x.chapter]+' · '+x.title
+const heroThumb=x=>x.after.replace(/\.webp$/,'-s.webp')
+const heroURL=x=>'#animace?detail=s-'+x.id
+const heroTime=shot=>numerals[shot.data.chapter]+'. kapitola · 0:'+String(shot.seconds).padStart(2,'0')
+function startHero(){
+ const box=$('.hero'),picture=$('.hero-picture'),preview=$('.hero-preview'),pause=$('#hero-pause')
+ const meter=$('.hero-progress i'),switches=$$('[data-hero]')
+ let timer,progress,pending=0,desired=heroIndex,inView=true,hold=heroInterval
+ let ahead=null,loaded=false,autoPending=false
+ const wrap=i=>(i+heroShots.length)%heroShots.length
+ let next=wrap(heroIndex+1)
+ function stop(){
+   clearTimeout(timer)
+   progress?.cancel()
+   progress=null
+ }
+ function schedule(){
+   stop()
+   if(autoPending){
+     // Pozastavení platí, i když ještě čekáme na snímek ze sítě.
+     pending++
+     autoPending=false
+     desired=heroIndex
+     loaded=true
+   }
+   const manual=heroPaused||!prefersMotion.matches&&!motionOptIn
+   const label=manual?'Spustit střídání lokací':'Pozastavit střídání lokací'
+   pause.title=label
+   pause.setAttribute('aria-label',label)
+   pause.setAttribute('aria-pressed',String(manual))
+   pause.innerHTML=manual?sym('Play'):'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>'
+   if(manual||document.hidden||menuOpen()||!inView||!loaded)return
+   if(prefersMotion.matches)progress=meter.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:hold,fill:'forwards'})
+   timer=setTimeout(()=>show(next,heroSide,heroInterval,true),hold)
+   // Nepřednačítáme celou kroniku, jen příští záběr.
+   const src=heroShots[next].data[heroSide]
+   if(ahead?.getAttribute('src')===src)return
+   ahead=new Image()
+   ahead.fetchPriority='low'
+   ahead.src=src
+ }
+ function show(index,side,delay,automatic=false){
+   autoPending=automatic
+   const current=++pending
+   desired=index
+   hold=delay
+   stop()
+   const shot=heroShots[index],x=shot.data
+   const old=picture.querySelector('.hero-bg')
+   if(old&&index===heroIndex&&heroSide===side){
+     autoPending=false
+     next=wrap(index+1)
+     $('.hero-status').textContent=''
+     loaded=true
+     schedule()
+     return
+   }
+   loaded=false
+   const img=new Image()
+   img.alt=x.title+' · '+(side==='before'?'originál':'remaster')
+   img.className='hero-bg'
+   img.style.setProperty('--fy',shot.y+'%')
+   img.style.setProperty('--fx',shot.x+'%')
+   img.fetchPriority='high'
+   img.onerror=()=>{
+     if(current!==pending)return
+     autoPending=false
+     if(automatic)next=wrap(index+1)
+     desired=heroIndex
+     loaded=true
+     hold=heroInterval
+     $('.hero-status').textContent='Záběr se nepodařilo načíst.'
+     schedule()
+   }
+   img.onload=()=>{
+     if(current!==pending)return
+     autoPending=false
+     next=wrap(index+1)
+     const comparing=old&&heroIndex===index
+     heroIndex=index
+     heroSide=side
+     box.dataset.scene=x.id
+     $('.hero-status').textContent=''
+     $('.hero-place span').textContent=heroTitle(x)
+     $('.hero-place').href='#lokace?kap='+x.chapter+'&detail='+x.id
+     preview.href=heroURL(x)
+     preview.setAttribute('aria-label','Pustit ukázku · '+x.title)
+     preview.querySelector('img').src=heroThumb(x)
+     preview.querySelector('small').textContent=heroTime(shot)
+     switches.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.hero===side)))
+     picture.replaceChildren(...(old?[old]:[]),img)
+     if(old){
+       old.className='hero-leaving'
+       old.setAttribute('aria-hidden','true')
+       if(prefersMotion.matches){
+         const frames=comparing?[{clipPath:side==='before'?'inset(0 100% 0 0)':'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0)'}]:[{opacity:0},{opacity:1}]
+         const fade=img.animate(frames,{duration:comparing?420:740,easing:'ease-in-out'})
+         fade.onfinish=()=>old.remove()
+       }else old.remove()
+     }
+     loaded=true
+     schedule()
+   }
+   img.src=x[side]
+ }
+ let motionOptIn=false
+ function motionChanged(){motionOptIn=false;schedule()}
+ pause.onclick=()=>{
+   const start=pause.getAttribute('aria-pressed')==='true'
+   heroPaused=!start
+   motionOptIn=start
+   hold=heroInterval
+   schedule()
+ }
+ $('#hero-prev').onclick=()=>show(wrap(desired-1),heroSide,comparisonInterval)
+ $('#hero-next').onclick=()=>show(wrap(desired+1),heroSide,comparisonInterval)
+ switches.forEach(button=>button.onclick=()=>show(heroIndex,button.dataset.hero,comparisonInterval))
+ const observer=new IntersectionObserver(([entry])=>{
+   if(inView===entry.isIntersecting)return
+   inView=entry.isIntersecting
+   schedule()
+ })
+ observer.observe(box)
+ document.addEventListener('visibilitychange',schedule)
+ prefersMotion.addEventListener('change',motionChanged)
+ show(heroIndex,heroSide,heroInterval)
+ return {schedule,dispose(){
+   pending++
+   stop()
+   observer.disconnect()
+   document.removeEventListener('visibilitychange',schedule)
+   prefersMotion.removeEventListener('change',motionChanged)
+ }}
+}
 function home(){
- const hero=scene('IV-1227')
- main.innerHTML='<div class="hero"><img class="hero-bg" fetchpriority="high" src="'+hero.after+'" alt="Maják v měsíčním světle"><div class="wrap"><div class="story"><div class="kicker">Fanouškovský remaster</div><h1>Posel smrti</h1><p>Vraťte se na panství Black Mirror. Porovnejte původní hru s remasterem ve všech šesti kapitolách.</p><div class="row"><a class="btn fill" href="#lokace">'+sym('Columns2')+' Porovnat lokace</a><a class="hero-preview" href="#animace?detail=s-'+hero.id+'"><span class="film-still"><img width="560" height="280" src="media/scenes/IV-1227-s.webp" alt=""><i>'+sym('Play')+'</i></span><span>Pustit ukázku<small>Maják · 0:04</small></span></a></div></div><div class="corner"><span>IV &nbsp; / &nbsp; Maják</span><div class="choices">'+choice('hero','before','Originál','after')+choice('hero','after','Remaster','after')+'</div></div><button class="jump-chapters" type="button" data-jump="kapitoly">'+sym('ChevronDown')+' Přejít na kapitoly</button></div></div>'+
+ const shot=heroShots[heroIndex],hero=shot.data
+ main.innerHTML='<div class="hero" aria-label="Lokace ze hry" role="region">'+
+ '<div class="hero-picture"><img class="hero-placeholder" src="'+heroThumb(hero)+'" alt="" style="--fx:'+shot.x+'%;--fy:'+shot.y+'%"></div>'+
+ '<div class="wrap"><div class="story"><div class="kicker">Fanouškovský remaster</div><h1>Posel smrti</h1><p>Vraťte se na panství Black Mirror. Porovnejte původní hru s remasterem ve všech šesti kapitolách.</p>'+
+ '<div class="row"><a class="btn fill" href="#lokace">'+sym('Columns2')+' Porovnat lokace</a>'+
+ '<a class="hero-preview" href="'+heroURL(hero)+'"><span class="film-still"><img width="560" height="280" src="'+heroThumb(hero)+'" alt=""><i>'+sym('Play')+'</i></span><span>Pustit ukázku<small>'+heroTime(shot)+'</small></span></a></div></div>'+
+ '<div class="corner"><a class="hero-place" href="#lokace?kap='+hero.chapter+'&detail='+hero.id+'"><span>'+esc(heroTitle(hero))+'</span>'+sym('ArrowUpRight')+'</a>'+
+ '<div class="hero-commands"><div class="choices" role="group" aria-label="Podoba lokace">'+choice('hero','before','Originál',heroSide)+choice('hero','after','Remaster',heroSide)+'</div>'+
+ '<div class="hero-nav" role="group" aria-label="Střídání lokací">'+tool('hero-prev','Předchozí lokace','ChevronLeft')+tool('hero-pause','Pozastavit střídání lokací','Play')+tool('hero-next','Další lokace','ChevronRight')+'</div></div></div>'+
+ '<button class="jump-chapters" type="button" data-jump="kapitoly">'+sym('ChevronDown')+' Přejít na kapitoly</button><span class="hero-status" role="status"></span></div>'+
+ '<div class="hero-progress" aria-hidden="true"><i></i></div></div>'+
  '<section class="wrap" id="kapitoly" tabindex="-1" aria-label="Kapitoly">'+rowHead('Kapitoly','lokace','Všechny lokace')+'<div class="tiles">'+chapters.map((name,i)=>'<a class="tile" href="#lokace?kap='+(i+1)+'"><img loading="lazy" decoding="async" data-src="'+scene(covers[i]).thumb+'" alt=""><div class="roman">'+numerals[i+1]+'</div><div><h3>'+name+'</h3><span class="sub">'+scenes.filter(s=>s.chapter===i+1).length+' záběrů</span></div></a>').join('')+'</div></section>'+
  '<section class="wrap">'+rowHead('Postavy','postavy','Všechny postavy')+'<div class="grid cast">'+rows(['samuel','viktorie','bates','robert','james'].map(id=>characters.find(c=>c.id===id)),'postavy')+'</div></section>'+
  '<section class="wrap">'+rowHead('Pohyb ve hře','animace','Všechny ukázky')+'<div class="grid">'+rows(['I-10a1','10ad','III-110f','VI-11dd'].map(id=>clips.find(c=>c.id==='s-'+id)).filter(Boolean),'animace')+'</div></section>'
- $$('[data-hero]').forEach(b=>b.onclick=()=>{
-   $('.hero-bg').src=hero[b.dataset.hero]
-   $$('[data-hero]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
- })
+ heroSession=startHero()
 }
 function library(){
  const info={
@@ -263,7 +421,7 @@ function step(d){
    const destination=button.disabled?$(d>0?'#previous':'#next'):button
    destination.focus({preventScroll:true})
  }
- if($('#heading').getBoundingClientRect().top<0)window.scrollTo(0,0)
+ if($('#heading').getBoundingClientRect().top<$('header').getBoundingClientRect().bottom)window.scrollTo(0,0)
 }
 window.addEventListener('keydown',e=>{
  if(selected<0||menuOpen()||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input, video, select, textarea'))return
@@ -381,6 +539,7 @@ function toggleMenu(open){
  menu.setAttribute('aria-expanded',String(open))
  menu.setAttribute('aria-label',open?'Zavřít nabídku':'Otevřít nabídku')
  document.documentElement.classList.toggle('menu-open',open)
+ heroSession?.schedule()
  if(open)nav.scrollTop=0
  else (compact()?menu:$('.bar>.brand')).focus({preventScroll:true})
 }
@@ -439,6 +598,8 @@ main.addEventListener('click',e=>{
  route()
 })
 function route(){
+ heroSession?.dispose()
+ heroSession=null
  const [name,search]=location.hash.slice(1).split('?'),p=new URLSearchParams(search)
  page=Object.hasOwn(title,name)?name:'uvod';ch=/^[1-6]$/.test(p.get('kap'))?Number(p.get('kap')):0;category=p.get('typ')||'';query=p.get('q')||''
  const id=p.get('detail')
