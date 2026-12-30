@@ -6,14 +6,14 @@ Fanouškovský remaster hry od Future Games. Procházejte všech šest kapitol, 
 
 ## Testovací vydání 15.3.9 RC1
 
-[Instalace pro macOS a Windows](https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout) obsahuje všech šest kapitol s českým dabingem. Doporučujeme alespoň 65 GB volného místa. Instalační program kontroluje otisky SHA-256 jednotlivých balíčků. Odkazy na instalátory se zobrazí po ověření nahraných balíčků.
+[Instalace pro macOS a Windows](https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout) obsahuje všech šest kapitol s českým dabingem. Doporučujeme alespoň 16 GB volného místa. Instalační program kontroluje otisky SHA-256 jednotlivých balíčků. Odkazy na instalátory se zobrazí po ověření nahraných balíčků.
 
 | Systém | Instalátor | Herní data ke stažení | Hra po instalaci |
 |---|---:|---:|---:|
-| macOS | 3,5 MB | 45,7 GB | 56,6 GB |
-| Windows | 7,6 MB | 45,3 GB | 56,2 GB |
+| macOS | 3,5 MB | 11,59 GB | 11,77 GB |
+| Windows | 7,6 MB | 11,22 GB | 11,39 GB |
 
-Na webu najdete zmenšené ukázky v rozlišení až 2 880 × 1 800 bodů. Přehrávač podporuje ukázky se zvukem prostředí. Rejstřík rozhovorů uvádí účastníky, délku a počet replik.
+Na webu najdete zmenšené ukázky v rozlišení až 2 880 × 1 800 bodů. Všechna videa mají zvuk. V 75 ukázkách uslyšíte i český dabing. U samostatných gest jsme vybrali odpovídající repliku postavy. Rejstřík rozhovorů uvádí účastníky, délku a počet replik.
 
 ## Poděkování
 

@@ -3,6 +3,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
 const main=$('main'), dialog=$('#detail')
 const {items,talks,icons}=CATALOG, {scenes,characters}=ARCHIVE
 const sound=new Set(window.ZVUK)
+const voices=new Set(window.REPLIKY||[])
 for(const s of scenes)Object.assign(s,window.ZABERY?.[s.id]||{})
 const prefersMotion=matchMedia('(prefers-reduced-motion: no-preference)')
 const lazy='IntersectionObserver' in window?new IntersectionObserver(entries=>{
@@ -63,7 +64,7 @@ function card(x,type){
  const label=x.animations?.length?x.animations.length:'Přehrát'
  const direct=type==='lokace'?'movie':type==='postavy'&&video?'clip'+(Math.max(0,x.animations.findIndex(a=>!a.original))):''
  const hasSound=sound.has(x.video)||x.animations?.some(a=>sound.has(a.src))
- return '<a class="card" href="'+url(type,x.id)+'"><div class="frame"><img loading="lazy" decoding="async" data-src="'+esc(x.thumb||x.after)+'?v=154c'+'" alt="">'+(video?'<i data-start="'+direct+'" title="Přehrát ukázku'+(hasSound?' se zvukem':'')+'">'+sym('Play')+label+'</i>':'')+'</div><div class="info"><h3>'+esc(x.title||x.name)+'</h3><span class="sub">'+esc(desc)+'</span></div></a>'
+ return '<a class="card" href="'+url(type,x.id)+'"><div class="frame"><img loading="lazy" decoding="async" data-src="'+esc(x.thumb||x.after)+'?v=154d'+'" alt="">'+(video?'<i data-start="'+direct+'" title="Přehrát ukázku'+(hasSound?' se zvukem':'')+'">'+sym('Play')+label+'</i>':'')+'</div><div class="info"><h3>'+esc(x.title||x.name)+'</h3><span class="sub">'+esc(desc)+'</span></div></a>'
 }
 function url(type,id){
  const p=new URLSearchParams()
@@ -164,7 +165,8 @@ function openDetail(i,keep=false,requested=''){
   stopPlayback()
   $('.track')?.remove()
   if(movie){
-    const src=(view==='movie'?video:action[Number(view.slice(4))].src)+'?v=154c'
+    const file=view==='movie'?video:action[Number(view.slice(4))].src
+    const src=file+'?v=154d'
     stage.innerHTML='<video controls playsinline loop preload="metadata" aria-label="'+esc(x.name||x.title)+'" poster="'+esc(x.thumb||x.after)+'" src="'+esc(src)+'"></video>'
     const v=stage.firstElementChild
     v.volume=volume
@@ -182,7 +184,7 @@ function openDetail(i,keep=false,requested=''){
     })
     const status=document.createElement('span')
     status.className='track'
-    status.textContent=sound.has(src)?'Zvuk prostředí':'Bez zvukové stopy'
+    status.textContent=voices.has(file)?'Český dabing a ruchy':sound.has(file)?'Zvuk prostředí':'Bez zvukové stopy'
     $('.controls').append(status)
   }else if(view==='compare'&&split){
     stage.innerHTML='<div class="sidebyside"><div><img src="'+x.before+'" alt="Původní podoba"><span class="tag">'+esc(x.beforeLabel||'Originál')+'</span></div><div><img src="'+x.after+'" alt="Nová podoba"><span class="tag end">Remaster</span></div></div>'
@@ -221,6 +223,9 @@ window.addEventListener('keydown',e=>{
 })
 function news(){
  const entries=[
+ ['Víko kamenné hrobky','Samuel nejdřív vystoupá na boční schod. Odtud se oběma rukama opře do víka a odsune ho.','postavy?detail=samuel&prehrat=clip8','Pustit ukázku'],
+ ['Bates v kuchyni','Při krájení stojí Bates čelem k pracovní desce. K Samuelovi se otáčí, když ho oslovíte.','postavy?detail=bates&prehrat=clip4','Pustit ukázku'],
+ ['Hlasy z Black Mirror','V 75 ukázkách uslyšíte i české hlasy. Samostatná gesta postav jsme doprovodili vybranými replikami z jejich rozhovorů.','postavy?detail=bates','Vybrat ukázku'],
  ['Návrat k bráně','Mark při rozhovoru plynule spouští ruku a dál drží cigaretu. Záznamy od brány, ze zámeckého schodiště i z hlavní síně zachycují současný pohyb postav v 60 snímcích za sekundu.','animace?detail=s-I-10a3','Pustit ukázku'],
  ['Chůze po panství','Sledujte Samuelův krok v exteriéru a porovnejte ho s klusem na dvojklik.','postavy?detail=samuel&prehrat=clip1','Pustit chůzi'],
  ['Načítání pozic','Na Macu má hra po otevření uložené pozice delší čas na ověření dat. Při zkoušce s desetisekundovou prodlevou se pozice načetla na první pokus.','stahnout','Testovací vydání'],
@@ -245,7 +250,7 @@ function platform([id,name,sub,path]){
 async function downloads(){
  main.innerHTML='<div class="wrap">'+intro('Stáhnout hru','Kompletní hra se všemi šesti kapitolami a českým dabingem. Vyberte si instalátor pro svůj systém.','Testovací vydání · 15.3.9 RC1')+
  '<div class="dl">'+platforms.map(platform).join('')+'</div><p id="progress" role="status">Ověřuji stav vydání…</p>'+
- '<div class="timeline"><div class="entry"><h2>Instalace</h2><div><p>Pro instalaci doporučujeme 65 GB volného místa včetně rezervy. Velikosti uvádíme v desetinných MB a GB. Na Macu rozbalte ZIP a otevřete aplikaci PoselSmrti-Setup. Na Windows spusťte instalátor EXE.</p><p>Zvolte cílovou složku. Instalátor stáhne všechna potřebná data včetně původních nahrávek. Každý balíček po stažení ověří pomocí SHA-256. Po přerušení ho můžete spustit znovu.</p></div></div><div class="entry"><h2>Před spuštěním</h2><div><p>Při prvním spuštění může kontrola hry na Macu trvat déle než minutu. Vyčkejte, než se objeví hlavní nabídka.</p><p>Aplikace pro Mac má místní podpis bez notarizace Apple. Instalátor pro Windows nemá ověřený podpis vydavatele. Systém proto může spuštění zablokovat.</p><p>Verze pro Windows byla vyzkoušena přes Wine. Ověření zvuku a grafických ovladačů na skutečném PC nás ještě čeká. Pro test všech kapitol je v instalaci program KontrolaKapitol.exe.</p></div></div></div></div>'
+ '<div class="timeline"><div class="entry"><h2>Instalace</h2><div><p>Pro instalaci doporučujeme 16 GB volného místa včetně rezervy. Velikosti uvádíme v desetinných MB a GB. Na Macu rozbalte ZIP a otevřete aplikaci PoselSmrti-Setup. Na Windows spusťte instalátor EXE.</p><p>Zvolte cílovou složku. Instalátor stáhne všechna potřebná data včetně původních nahrávek. Každý balíček po stažení ověří pomocí SHA-256. Po přerušení ho můžete spustit znovu.</p></div></div><div class="entry"><h2>Před spuštěním</h2><div><p>Při prvním spuštění může kontrola hry na Macu trvat déle než minutu. Vyčkejte, než se objeví hlavní nabídka.</p><p>Aplikace pro Mac má místní podpis bez notarizace Apple. Instalátor pro Windows nemá ověřený podpis vydavatele. Systém proto může spuštění zablokovat.</p><p>Verze pro Windows byla vyzkoušena přes Wine. Ověření zvuku a grafických ovladačů na skutečném PC nás ještě čeká. Pro test všech kapitol je v instalaci program KontrolaKapitol.exe.</p></div></div></div></div>'
  const p=$('#progress')
  try{
   const res=await fetch('vydani.json',{cache:'no-store'})
