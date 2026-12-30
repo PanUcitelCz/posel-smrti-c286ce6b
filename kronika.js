@@ -460,6 +460,7 @@ function macGuide(file,hash){
      <p>Očekávaný výsledek před názvem souboru</p>
      <code>${hash}</code>
      <p><strong>Pokud se liší byť jediný znak, nepokračujte.</strong> Shoda potvrzuje, že máte stejný soubor jako na webu. Sama o sobě nezaručuje bezpečnost aplikace.</p>
+     <p><strong>Prohlížeč ZIP rozbalil a smazal?</strong> Aplikaci zatím neotevírejte. V <a href="https://support.apple.com/cs-cz/guide/safari/ibrw1072/mac" target="_blank" rel="noopener noreferrer"><u>Safari → Nastavení → Obecné</u></a> zrušte zaškrtnutí volby „Bezpečné soubory po stažení otvírat“ nebo použijte prohlížeč, který ZIP ponechá. Stáhněte ZIP znovu a po kontrole použijte jen instalátor z ověřeného archivu.</p>
     </div>
     <div><h3>2. Zkontrolujte hlášku macOS</h3>
      <p>Pokud zdroji důvěřujete a součet souhlasí, rozbalte ZIP a otevřete <strong>PoselSmrti-Setup</strong>. Může se zobrazit toto upozornění.</p>
@@ -485,10 +486,37 @@ function macGuide(file,hash){
  toggle.onclick=()=>show(guide.hidden)
  guide.querySelector('button').onclick=()=>show(false)
 }
+function windowsChoices(){
+ const win=$('#win')
+ win.querySelector('a').setAttribute('aria-describedby','win-choices')
+ win.insertAdjacentHTML('afterend',`
+  <aside class="mac-notice">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></svg>
+   <p id="win-choices"><strong>Jen pro mě</strong> doporučujeme pro instalaci bez správce a aktualizace z herního menu.<br>
+    <strong>Pro všechny uživatele</strong> vyžaduje potvrzení správce. Hru ve složce Program Files aktualizujete novým instalačním průvodcem.</p>
+  </aside>`)
+}
 async function downloads(){
  main.innerHTML='<div class="wrap">'+intro('Stáhnout hru','Kompletní hra se všemi šesti kapitolami a českým dabingem. Vyberte si instalátor pro svůj systém.','Testovací vydání · 15.3.11 RC1')+
  '<div class="dl">'+platforms.map(platform).join('')+'</div><p id="progress" role="status">Ověřuji stav vydání…</p>'+
- '<div class="timeline"><div class="entry"><h2>Instalace</h2><div><p>Na cílovém disku doporučujeme 16 GB volného místa včetně rezervy. Velikosti uvádíme v desetinných MB a GB. Na Macu nejprve ověřte stažený ZIP podle návodu u tlačítka pro stažení. Na Windows spusťte instalátor EXE.</p><p>Zvolte cílovou složku. Instalátor zkontroluje volné místo a stáhne 14 balíčků pro váš systém včetně původních nahrávek. Každý ověří pomocí SHA-256. Po přerušení spusťte instalátor znovu a vyberte stejnou složku.</p></div></div><div class="entry"><h2>Aktualizace</h2><div><p><strong>Přecházíte ze starší verze?</strong> Verzi 15.3.11 RC1 nainstalujte jednou ručně. Spusťte hru z nové složky. Pozice i nastavení zůstanou dostupné pod stejným uživatelským účtem.</p><p>Při dalším vydání se v hlavní nabídce objeví přehled změn. Volbou <strong>Aktualizovat nyní</strong> stáhnete jen změněné soubory, pokud je pro vaši verzi připravený balíček. Volbou <strong>Později</strong> odložíte nabídku do příštího spuštění. Hrát lze i bez připojení.</p><p>Hra ověří podpis a stažené soubory, zálohuje pozice i nastavení a sama se restartuje. Pokud nová verze nenaběhne do menu, obnoví předchozí verzi. Když přímá aktualizace není k dispozici, použijte instalátor výše.</p></div></div><div class="entry"><h2>Před spuštěním</h2><div><p>Při prvním spuštění může kontrola hry na Macu trvat déle než minutu. Vyčkejte, než se objeví hlavní nabídka.</p><p>Instalátor i hra pro Mac mají místní podpis bez ověření společností Apple. Instalátor pro Windows nemá ověřený podpis vydavatele. Systém proto může spuštění zablokovat.</p><p>Verze pro Windows byla vyzkoušena přes Wine. Ověření zvuku a grafických ovladačů na skutečném PC nás ještě čeká. Pro test všech kapitol je v instalaci program KontrolaKapitol.exe.</p></div></div></div></div>'
+ `<div class="timeline">
+   <div class="entry"><h2>Instalace</h2><div>
+    <p>Na cílovém disku doporučujeme 16 GB volného místa včetně rezervy. Velikosti uvádíme v desetinných MB a GB. Na Macu nejprve ověřte stažený ZIP podle návodu u tlačítka pro stažení.</p>
+    <p>Ve Windows spusťte soubor EXE a vyberte, kdo bude hru používat. V průvodci si můžete nechat vytvořit zástupce na ploše i v nabídce Start. Oba typy instalace obsahují stejnou verzi hry <strong>15.3.11 RC1</strong>. Pokud ji už máte, kvůli novému průvodci ji nemusíte instalovat znovu.</p>
+    <p>Instalátor zkontroluje volné místo a stáhne 14 balíčků pro váš systém včetně původních nahrávek. Každý ověří pomocí SHA-256. Po přerušení spusťte instalátor znovu se stejnou volbou a cílovou složkou.</p>
+   </div></div>
+   <div class="entry"><h2>Aktualizace</h2><div>
+    <p><strong>Přecházíte ze starší verze?</strong> Verzi 15.3.11 RC1 nainstalujte jednou ručně. Spusťte hru z nové složky. Pozice i nastavení zůstanou dostupné pod stejným uživatelským účtem.</p>
+    <p><strong>Na Macu a ve Windows při volbě „Jen pro mě“</strong> si můžete příští opravu nainstalovat přímo z hlavní nabídky, pokud je pro vaši verzi připravený balíček. Volbou <strong>Aktualizovat nyní</strong> stáhnete jen změněné soubory. Volbou <strong>Později</strong> odložíte nabídku do příštího spuštění. Hrát lze i bez připojení.</p>
+    <p>Při aktualizaci z menu hra ověří podpis a stažené soubory, zálohuje pozice i nastavení a sama se restartuje. Pokud nová verze nenaběhne do menu, obnoví předchozí verzi.</p>
+    <p><strong>Ve Windows při volbě „Pro všechny uživatele“</strong> si pro příští vydání stáhněte nový instalátor, vyberte stejnou možnost a potvrďte instalaci jako správce. Instalátor použijte také tehdy, když přímá aktualizace pro vaši verzi chybí.</p>
+   </div></div>
+   <div class="entry"><h2>Před spuštěním</h2><div>
+    <p>Při prvním spuštění může kontrola hry na Macu trvat déle než minutu. Vyčkejte, než se objeví hlavní nabídka.</p>
+    <p>Instalátor i hra pro Mac mají místní podpis bez ověření společností Apple. Instalátor pro Windows nemá ověřený podpis vydavatele. Systém proto může spuštění zablokovat.</p>
+    <p>Verze pro Windows byla vyzkoušena přes Wine. Ověření zvuku a grafických ovladačů na skutečném PC nás ještě čeká. Pro test všech kapitol je v instalaci program KontrolaKapitol.exe.</p>
+   </div></div>
+  </div></div>`
  const p=$('#progress')
  try{
   const res=await fetch('vydani.json',{cache:'no-store'})
@@ -502,6 +530,7 @@ async function downloads(){
    if(!/^[a-f0-9]{64}$/.test(hash))throw Error()
    $('#'+id).innerHTML='<a class="btn fill" href="https://github.com/PanUcitelCz/posel-smrti-c286ce6b/releases/download/v'+release.version+'/'+file+'"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg>Stáhnout pro '+(id==='mac'?'Mac · ZIP':'Windows · EXE')+'</a><details><summary>Kontrolní součet SHA-256 '+sym('ChevronDown')+'</summary><code>'+hash+'</code></details>'
    if(id==='mac')macGuide(file,hash)
+   if(id==='win')windowsChoices()
   }
   p.textContent=''
  }catch{p.innerHTML='Stav vydání se nepodařilo načíst. <a class="action" href="https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout">Otevřít stránku instalátorů online</a>'}

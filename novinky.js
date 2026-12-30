@@ -4,10 +4,10 @@ const articles = [
  {
   slug:'aktualizace-primo-ve-hre', title:'Aktualizace přímo ve hře', section:'Verze 15.3.11 · RC1',
   scene:'I-10ad', alt:'Pohled na zámek Black Mirror',
-  lead:'Příští opravu si budete moct nainstalovat přímo z hlavní nabídky. Ještě před stažením uvidíte, co se ve hře změnilo.',
+  lead:'Příští opravu hra nabídne v hlavním menu. Na Macu a ve Windows při instalaci „Jen pro mě“ ji odtud můžete rovnou nainstalovat. Ještě před stažením uvidíte, co se ve hře změnilo.',
   body:[
    ['Jak přejít na nové vydání','Pokud máte verzi 15.3.10 nebo starší, stáhněte si ještě jednou celý instalátor pro svůj systém. Nainstalujte verzi 15.3.11 RC1 do nové složky a spusťte ji odtud. Pod stejným uživatelským účtem najdete své uložené pozice i nastavení.'],
-   ['Co se stane příště','Až vyjde další verze, vyberete v hlavní nabídce „Aktualizovat nyní“. Pokud je pro vaši verzi a systém připravená dílčí oprava, hra stáhne jen změněné soubory. Před instalací si zálohuje pozice a nastavení.'],
+   ['Co se stane příště','Ve Windows při instalaci pro všechny uživatele použijte pro další vydání nový instalátor a potvrďte oprávnění správce. V ostatních případech zvolte v hlavní nabídce „Aktualizovat nyní“. Pokud je pro vaši verzi a systém připravená dílčí oprava, hra stáhne jen změněné soubory. Před instalací si zálohuje pozice a nastavení.'],
    ['Chcete rovnou hrát?','Zvolte „Později“. K nabídce se můžete vrátit při příštím spuštění. I bez připojení k internetu můžete pokračovat v rozehrané hře.']
   ]
  },
@@ -35,9 +35,9 @@ const articles = [
   scene:'I-10a3', alt:'Hlavní brána panství Black Mirror',
   lead:'Všech šest kapitol včetně českého dabingu zabere po instalaci 11,77 GB na Macu a 11,39 GB ve Windows. Rozměry pozadí zůstaly zachované i u 8K lokací.',
   body:[
-   ['Co se vlastně stahuje','Samotný instalátor má na Macu 8,3 MB a ve Windows 11,5 MB. Po spuštění stáhne ještě 14 balíčků s herními daty. Dohromady jde o dalších 11,59 GB na Macu a 11,22 GB ve Windows. Na cílovém disku doporučujeme nechat 16 GB volného místa.'],
+   ['Co se vlastně stahuje','Samotný instalátor má na Macu 8,3 MB a ve Windows 11,6 MB. Po spuštění stáhne ještě 14 balíčků s herními daty. Dohromady jde o dalších 11,59 GB na Macu a 11,22 GB ve Windows. Na cílovém disku doporučujeme nechat 16 GB volného místa.'],
    ['Kde se ušetřilo místo','Změnili jsme způsob komprese. Na rozměrech snímků se to neprojevilo, v tmavých pasážích filmů ale můžete při zvětšení vidět o něco méně zrna.'],
-   ['Když se stahování přeruší','Spusťte instalátor znovu a vyberte stejnou složku. Každý balíček instalátor před použitím zkontroluje.']
+   ['Když se stahování přeruší','Spusťte instalátor znovu, zvolte stejný typ instalace i stejnou složku. Každý balíček instalátor před použitím zkontroluje.']
   ]
  },
  {
