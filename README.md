@@ -23,7 +23,7 @@ Při přechodu z verze 15.3.10 RC1 nebo starší je potřeba jednou stáhnout no
 
 V detailu lokace zvolte **Plná kvalita** nebo **Celá obrazovka**. Každý z 389 záběrů má k dispozici plný snímek, 283 z nich má šířku 8 192 bodů. Pro zobrazení 1 : 1 stiskněte příslušné tlačítko a výřez posuňte myší nebo prstem. Šipka do kruhu přizpůsobí celý záběr oknu. Velké obrázky se stahují až na vyžádání.
 
-Přehrávač ukazuje rozlišení aktuálního videa. Tlačítkem **Plná kvalita** můžete přepínat mezi dvěma velikostmi souboru u 226 ukázek. Ostatní mají jediný dostupný aktuální záznam. Všechna videa mají zvuk. V 75 ukázkách uslyšíte i český dabing. U samostatných gest jsme vybrali odpovídající repliku postavy. Rejstřík rozhovorů uvádí účastníky, délku a počet replik.
+Přehrávač ukazuje rozlišení aktuálního videa. Tlačítkem **Plná kvalita** můžete přepínat mezi dvěma velikostmi souboru u 226 ukázek. Ostatní mají jediný dostupný aktuální záznam. Všechna videa mají zvuk. V 75 ukázkách uslyšíte i český dabing. U samostatných gest jsme vybrali odpovídající repliku postavy.
 
 ## Tvůrci a poděkování
 

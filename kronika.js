@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
 const main=$('main')
-const {items,talks,icons}=CATALOG, {scenes,characters}=ARCHIVE
+const {items,icons}=CATALOG, {scenes,characters}=ARCHIVE
 const sound=new Set(window.ZVUK)
 const voices=new Set(window.REPLIKY||[])
 for(const s of scenes)Object.assign(s,window.ZABERY?.[s.id]||{})
@@ -40,13 +40,12 @@ const chapters=['Návrat budoucího','Zpět za světlem','Skryté dědictví','Z
 const numerals=['','I','II','III','IV','V','VI']
 const covers=['I-10ad','1103','III-110f','IV-1227','V-2092','VI-11dd']
 const scene=id=>scenes.find(s=>s.id===id)
-const sections={uvod:'Přehled',lokace:'Lokace',postavy:'Postavy',predmety:'Předměty',rozhovory:'Rozhovory',animace:'Animace',novinky:'Novinky'}
+const sections={uvod:'Přehled',lokace:'Lokace',postavy:'Postavy',predmety:'Předměty',animace:'Animace',novinky:'Novinky'}
 const title={...sections,stahnout:'Stáhnout hru'}
 const esc=t=>String(t??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[k]))
 const sym=k=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[k]+'</svg>'
 const norm=x=>String(x).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')
 const showCh=x=>x.chapters?.map(n=>numerals[n]).join(' · ')||numerals[x.chapter]
-const count=n=>n.toLocaleString('cs-CZ')
 const link=(url,txt,i='ArrowRight')=>'<a class="action" href="#'+url+'">'+txt+' '+sym(i)+'</a>'
 const tool=(id,txt,icon,dis=false)=>'<button class="tool" id="'+id+'" aria-label="'+txt+'" title="'+txt+'" '+(dis?'disabled':'')+'>'+sym(icon)+'</button>'
 const choice=(attr,k,t,active,cl='')=>'<button class="'+cl+'" data-'+attr+'="'+k+'" aria-pressed="'+(k===active)+'">'+t+'</button>'
@@ -54,7 +53,7 @@ const rowHead=(heading,url,label)=>'<div class="section-head"><h2>'+heading+'</h
 const inChapter=(x,ch)=>!ch || (x.chapters||[x.chapter]).includes(ch)
 const preview=(x,c,fn)=>({id:c+'-'+x.id,chapters:fn.chapter?[fn.chapter]:x.chapters,chapter:fn.chapter||x.chapter,title:x.title||x.name,category:x.category||x.kind,thumb:x.thumb,video:fn.src,label:fn.name,original:fn.original,parent:x,actor:!!x.name})
 const clips=[...scenes.filter(s=>s.video).map(s=>preview(s,'s',{src:s.video,name:s.category})),...characters.flatMap(c=>c.animations.map((a,i)=>preview(c,'a'+i,a)))]
-const lists={lokace:scenes,postavy:characters,predmety:items,rozhovory:talks,animace:clips}
+const lists={lokace:scenes,postavy:characters,predmety:items,animace:clips}
 let viewer=null
 let page='uvod', ch=0, query='', category='', visible=[], selected=-1, view=''
 const rows=(list,type)=>list.map(x=>card(x,type)).join('')
@@ -251,10 +250,9 @@ function library(){
  lokace:'Posuvníkem porovnáte originál s remasterem. Volba Plná kvalita načte detailní snímek. Tlačítkem 1 : 1 si prohlédnete jednotlivé detaily a šipkami přejdete na další scénu.',
  postavy:'Prohlédněte si herní modely, portréty v rozhovorech a ukázky pohybu. U vedlejších rolí najdete i obrazy a filmové záběry.',
  predmety:'Prozkoumejte původní ikony a jejich současnou podobu v inventáři. Podrobnosti mohou prozradit řešení hádanek.',
- rozhovory:'Rejstřík '+talks.length+' rozhovorů a '+count(talks.reduce((n,x)=>n+x.count,0))+' replik. Hledejte podle místa, postavy nebo názvu rozhovoru. Délka vychází z nahrávek replik.',
  animace:'Přehrajte si ukázky z prostředí a pohyb postav. Záznamy z původní hry mají vlastní označení. V přehrávači si můžete upravit hlasitost.'
  }
- const labels={lokace:'Všechny oblasti',postavy:'Všechny typy',predmety:'Všechny kategorie',rozhovory:'Všechny postavy',animace:'Všechny ukázky'}
+ const labels={lokace:'Všechny oblasti',postavy:'Všechny typy',predmety:'Všechny kategorie',animace:'Všechny ukázky'}
  const cats=[...new Set(lists[page].map(group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'cs'))
  if(!cats.includes(category))category=''
  const options=cats.map(t=>'<option '+(category===t?'selected':'')+'>'+esc(t)+'</option>').join('')
@@ -272,27 +270,24 @@ function library(){
 }
 function group(x){
  if(page==='animace')return !x.actor?'Prostředí':x.original?'Postavy · originál':'Postavy · remaster'
- return x.category||x.kind||x.person
+ return x.category||x.kind
 }
 function selection(){
  const q=norm(query.trim())
- visible=lists[page].filter(x=>inChapter(x,ch)&&(!category||group(x)===category)&&(!q||norm([x.name,x.title,x.role,x.kind,x.category,x.label,x.location,x.person,x.speakers,x.note].join(' ')).includes(q)))
+ visible=lists[page].filter(x=>inChapter(x,ch)&&(!category||group(x)===category)&&(!q||norm([x.name,x.title,x.role,x.kind,x.category,x.label,x.note].join(' ')).includes(q)))
 }
 function filter(save=false){
  selection()
  if(save)history.replaceState(null,'',url(page))
  $('#count').textContent='Zobrazeno '+visible.length+' z '+lists[page].length
  let result=visible.length?'':'<p class="empty">Pro tento výběr jsme nic nenašli. <a href="#'+page+'">Zrušit filtry</a></p>'
- if(visible.length){
- if(page==='rozhovory')result='<ul class="dialogs">'+visible.map(x=>'<li><span class="roman">'+esc(showCh(x))+'</span><div><h3>'+esc(x.title)+'</h3><span class="sub">'+esc([x.location,x.speakers.join(', ')].filter(Boolean).join(' · '))+'</span></div><span>'+x.count+' '+(x.count===1?'replika':x.count<5?'repliky':'replik')+'<small class="sub">'+Math.floor(x.seconds/60)+':'+String(x.seconds%60).padStart(2,'0')+'</small></span></li>').join('')+'</ul>'
- else result='<div class="grid '+(page==='postavy'?'cast':page==='predmety'?'items':'')+'">'+rows(visible,page)+'</div>'
- }
+ if(visible.length)result='<div class="grid '+(page==='postavy'?'cast':page==='predmety'?'items':'')+'">'+rows(visible,page)+'</div>'
  $('#results').innerHTML=result
  watchImages()
  if(save)reveal($('#count'))
 }
 function openDetail(i,keep=false,requested=''){
- if(!visible[i]||page==='rozhovory')return
+ if(!visible[i])return
  viewer?.dispose()
  stopPlayback();selected=i
  const x=visible[i], actor=!!x.name, item=page==='predmety'
@@ -495,7 +490,7 @@ document.body.addEventListener('click',event=>{
    ],{duration:540,easing:'ease-out'})
  }
 },{capture:true,passive:true})
-const menuIcons={uvod:'BookOpen',lokace:'Map',postavy:'UserRound',predmety:'KeyRound',rozhovory:'MessagesSquare',animace:'Clapperboard',novinky:'ScrollText'}
+const menuIcons={uvod:'BookOpen',lokace:'Map',postavy:'UserRound',predmety:'KeyRound',animace:'Clapperboard',novinky:'ScrollText'}
 $('.nav-links').innerHTML=Object.entries(sections).map(([id,label])=>
  '<a href="#'+id+'">'+sym(menuIcons[id])+label+sym('ChevronRight')+'</a>').join('')
 
@@ -597,6 +592,13 @@ function route(){
  viewer=null
  heroSession?.dispose()
  heroSession=null
+ // Starší odkazy na rejstřík otevřou animace postav se stejnou kapitolou.
+ if(/^#rozhovory(?:[?]|$)/.test(location.hash)){
+  const oldChapter=new URLSearchParams(location.hash.split('?')[1]).get('kap')
+  const target=new URLSearchParams({typ:'Postavy · remaster'})
+  if(/^[1-6]$/.test(oldChapter))target.set('kap',oldChapter)
+  history.replaceState(null,'','#animace?'+target)
+ }
  const [name,search]=location.hash.slice(1).split('?'),p=new URLSearchParams(search)
  page=Object.hasOwn(title,name)?name:'uvod';ch=/^[1-6]$/.test(p.get('kap'))?Number(p.get('kap')):0;category=p.get('typ')||'';query=p.get('q')||''
  const id=p.get('detail')
@@ -606,7 +608,7 @@ function route(){
  toggleMenu(false)
  highlight()
  document.title=page==='uvod'?'Posel smrti · Kronika remasteru':title[page]+' · Posel smrti'
- if(id&&lists[page]&&page!=='rozhovory'){
+ if(id&&lists[page]){
    selection()
    const index=visible.findIndex(x=>x.id===id)
    if(index>=0)openDetail(index,false,p.get('prehrat')||'')

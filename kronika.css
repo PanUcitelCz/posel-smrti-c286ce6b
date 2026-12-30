@@ -16,7 +16,7 @@ svg{display:inline-block;width:19px;height:19px;vertical-align:middle;stroke:cur
 :focus-visible{outline:2px solid #efcd87;outline-offset:3px}
 main:focus{outline:none}.skip{position:fixed;left:8px;top:-150px;background:#111;z-index:10;padding:10px}.skip:focus{top:8px}
 .wrap{width:min(89%,1550px);margin:auto}header{background:#080c0f;border-bottom:1px solid var(--line);position:fixed;inset:0 0 auto;z-index:4;padding-top:var(--top)}
-.bar,nav,.brand,.btn,.action,.section-head,.row,.pill,.tool,.steps,.choices,.iconline,.dialogs li,.dl{display:flex;align-items:center}
+.bar,nav,.brand,.btn,.action,.section-head,.row,.pill,.tool,.steps,.choices,.iconline,.dl{display:flex;align-items:center}
 html{scroll-padding-top:calc(var(--bar-size) + var(--top) + 1px)}
 body{padding-top:calc(var(--bar-size) + var(--top) + 1px)}
 .bar{height:var(--bar-size);justify-content:space-between;gap:24px}
@@ -98,8 +98,6 @@ input[type=search]{background:none;min-width:0;width:183px;color:var(--paper);bo
 .search:focus-within{border-color:var(--gold)}
 #count{font-size:14px;color:var(--muted)}
 .empty{padding:38px 0}
-.dialogs{list-style:none;padding:0}.dialogs li{border-bottom:1px solid var(--line);padding:19px 0;gap:14px}
-.dialogs .roman{width:70px;font-size:24px}.dialogs .sub{margin-top:4px}.dialogs li div{flex:1}.dialogs li>span:last-child{text-align:right}
 .steps{gap:7px}.steps span{font-size:13px;color:#c7c7c0;padding:0 6px}
 .tool{justify-content:center;border:1px solid var(--line);width:38px;height:38px;border-radius:4px;color:#efcf90;flex-shrink:0}
 .stage{overflow:auto;background:#040606;border-bottom:1px solid var(--line);position:relative}
@@ -157,7 +155,6 @@ input[type=search]{background:none;min-width:0;width:183px;color:var(--paper);bo
  section.wrap{padding:29px 0}.intro{padding:33px 0 22px}.toolbar{gap:8px}.search{width:100%}.search input{width:100%}.toolbar select{flex:auto}
  .info .sub{font-size:12px}.frame{aspect-ratio:1.36}.frame i{font-size:0;gap:0;padding:5px;bottom:7px;right:7px}
  .dl{grid-template-columns:1fr;gap:17px}
- .dialogs li{gap:9px}.dialogs .roman{width:30px}.dialogs h3{font-size:21px}
  .tag{font-size:11px;top:7px;left:6px;padding:4px 8px}.tag.end{right:6px}
 }
 /* Přechody a náhledy */
@@ -274,7 +271,7 @@ img[data-src].loaded,img[data-src].broken{opacity:1}
 }
 
 /* Pohodlné ovládání a záběry na úzkých displejích */
-.info h3,.dialogs li div,.clips .pill,.tile h3{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.info h3,.clips .pill,.tile h3{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .stage .single{max-width:none}
 @media(max-width:1100px),(pointer:coarse){
  .toolbar .pill,.toolbar select,.toolbar .search,.choices button,.tool,.clips .pill{min-height:44px}
@@ -292,7 +289,6 @@ img[data-src].loaded,img[data-src].broken{opacity:1}
  .toolbar .row{flex:1 0 100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
  .toolbar .pill{padding-inline:0;font-size:14px}
  .toolbar select,.toolbar .search{width:100%}
- .dialogs li>span:last-child{font-size:14px}
  .grid .frame i{right:5px;bottom:5px;min-width:38px;min-height:38px}
  .frame i:before{content:"";position:absolute;inset:-4px}
  .steps{gap:5px}

@@ -63,12 +63,12 @@ const articles = [
  {
   slug:'hlasy-z-black-mirror', title:'Hlasy z Black Mirror', section:'Kronika · Český dabing',
   image:'novinky/rozhovor.webp', alt:'Záběr z rozhovoru na panství Black Mirror',
-  lead:'V 75 ukázkách pohybu postav v Kronice si teď poslechnete i české hlasy. Na stejném místě tak můžete sledovat tvář, gesto i způsob, jakým postava mluví.',
+  lead:'V 75 ukázkách pohybu postav v Kronice uslyšíte původní český dabing. Hlasy jsme ve hře ponechali beze změny.',
   body:[
    ['Odkud pocházejí repliky','Některé záběry zachycují jen samostatné gesto. K těm jsme vybrali větu z rozhovoru dané postavy, abyste si mohli udělat představu o jejím projevu. Taková ukázka nemusí odpovídat pořadí vět v příběhu.'],
-   ['Kde začít poslouchat','Otevřete si například Batesův profil a vyberte některou z ukázek pohybu. Podle popisu zvuku u přehrávače poznáte, jestli v záznamu uslyšíte i dabing. Celé rozhovory najdete v samostatné části Kroniky.']
+   ['Kde začít poslouchat','Otevřete si například Batesův profil a vyberte některou z ukázek pohybu. Podle popisu zvuku u přehrávače poznáte, jestli v záznamu uslyšíte i dabing.']
   ],
-  links:[['postavy?detail=bates','Vybrat Batesovu ukázku'],['rozhovory','Procházet rozhovory']]
+  links:[['postavy?detail=bates','Vybrat Batesovu ukázku'],['animace?typ=Postavy+%C2%B7+remaster','Prohlédnout animace postav']]
  },
  {
   slug:'navrat-k-brane', title:'Návrat k bráně', section:'I. kapitola · Animace',
