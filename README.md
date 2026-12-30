@@ -4,6 +4,8 @@
 
 Fanouškovský remaster hry od Future Games. Procházejte všech šest kapitol, srovnejte původní lokace s novými a přehrajte si ukázky pohybu postav. Galerie obsahuje i závěr příběhu.
 
+Každá lokace, postava, položka inventáře a ukázka má vlastní stránku s odkazem ke sdílení. Šipkami ← a → listujete ve vybraných záznamech. Přes odkaz zpět nebo klávesu Esc se vrátíte k výběru. V [Novinkách](https://panucitelcz.github.io/posel-smrti-c286ce6b/#novinky) najdete u každé změny obrázek ze hry nebo z příslušné ukázky.
+
 ## Testovací vydání 15.3.9 RC1
 
 [Instalace pro macOS a Windows](https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout) obsahuje všech šest kapitol s českým dabingem. Doporučujeme alespoň 16 GB volného místa. Instalační program kontroluje otisky SHA-256 jednotlivých balíčků. Každý instalátor vybere 14 balíčků pro daný systém. Při pokračování po přerušení vyberte stejnou složku.
