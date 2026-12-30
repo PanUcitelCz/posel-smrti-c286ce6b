@@ -25,6 +25,30 @@ V detailu lokace zvolte **Plná kvalita** nebo **Celá obrazovka**. Každý z 38
 
 Přehrávač ukazuje rozlišení aktuálního videa. Tlačítkem **Plná kvalita** můžete přepínat mezi dvěma velikostmi souboru u 226 ukázek. Ostatní mají jediný dostupný aktuální záznam. Všechna videa mají zvuk. V 75 ukázkách uslyšíte i český dabing. U samostatných gest jsme vybrali odpovídající repliku postavy.
 
+### První spuštění na Macu
+
+**Instalace na vlastní riziko.** Apple neověřil instalátor ani hru. Mac může první spuštění zablokovat.
+
+**1. Ověřte stažený ZIP.** Než rozbalíte `PoselSmrti-Setup-macOS-arm64.zip`, porovnejte jeho kontrolní součet SHA-256 s údajem u [instalátoru pro Mac](https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout). Máte-li ZIP ve složce Stažené soubory, můžete v Terminálu použít tento příkaz.
+
+```sh
+shasum -a 256 ~/Downloads/PoselSmrti-Setup-macOS-arm64.zip
+```
+
+U verze 15.3.11 RC1 musí před názvem souboru vyjít `08554d27e08ab7a1eb2c70d2b2e6debb66638b41d4b2f8d3a5544dbb759e7121`. Pokud se liší byť jediný znak, nepokračujte. Shoda potvrzuje, že máte stejný soubor jako na webu. Sama o sobě nezaručuje bezpečnost aplikace.
+
+**2. Zkontrolujte hlášku macOS.** Pokud zdroji důvěřujete a součet souhlasí, rozbalte ZIP a otevřete **PoselSmrti-Setup**. Může se zobrazit toto upozornění.
+
+> **Soubor PoselSmrti-Setup nebyl otevřen**
+>
+> Společnosti Apple se nepodařilo ověřit, že soubor PoselSmrti-Setup neobsahuje malware, který by mohl poškodit váš Mac nebo narušit vaše soukromí.
+
+V tomto případě Apple nemohl aplikaci ověřit. **Pokud Mac zjistí malware, ohlásí poškozený soubor nebo varuje, že aplikace poškodí počítač, aplikaci neotevírejte ani nepovolujte výjimku.**
+
+**3. Rozhodněte o výjimce pro tuto aplikaci.** U výše uvedené hlášky klikněte na **Hotovo**. V nabídce Apple otevřete **Nastavení systému → Soukromí a zabezpečení**. Dole u názvu **PoselSmrti-Setup** klikněte na **Přesto otevřít**. Tlačítkem **Otevřít** potvrďte výjimku jen tehdy, pokud zdroji důvěřujete. [Návod podpory Apple](https://support.apple.com/cs-cz/102445)
+
+Výjimka platí jen pro instalátor. Pokud Mac při prvním spuštění neověří ani samotnou hru, zkontrolujte její název a původ a rozhodněte o ní zvlášť.
+
 ## Tvůrci a poděkování
 
 Hlavním tvůrcem fanouškovského remasteru je Mgr. Petr Breit. Děkuji týmům Future Games a Unknown Identity za původního Posla smrti. Vážím si práce studia Experience na novém dílu [Posel smrti: Pouto krve](https://poselsmrti.cz/).

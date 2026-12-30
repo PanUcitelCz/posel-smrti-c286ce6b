@@ -123,7 +123,7 @@ input[type=search]{background:none;min-width:0;width:183px;color:var(--paper);bo
 .stage.item{height:clamp(240px,44vh,500px)}.item .sidebyside img{width:min(72%,244px);image-rendering:auto}
 .dl{display:grid;gap:30px;padding:30px 0;border-top:1px solid var(--line)}
 .dl h2{font-size:32px}
-.dl{grid-template-columns:1fr 1fr;align-items:stretch}
+.dl{grid-template-columns:1fr 1fr;align-items:start}
 .dl article{padding:27px;background:linear-gradient(135deg,#181d1e,#0e1214);border:1px solid var(--line);border-radius:6px}
 .dl .btn{width:auto}.dl code{display:block;font-size:12px;overflow-wrap:anywhere;color:var(--muted)}
 #progress{color:#dec79e}.row a[aria-current]{color:var(--gold)}
@@ -419,6 +419,28 @@ img[data-src].loaded,img[data-src].broken{opacity:1}
 .dl summary svg{width:16px;transition:transform .26s}
 .dl details[open] svg{transform:rotate(180deg)}
 .dl code{margin:0 0 11px;user-select:all;line-height:1.6}
+.mac-notice{display:flex;align-items:flex-start;gap:12px;padding:14px 15px 3px;margin:3px 0 10px;background:#d6a0490d;border:1px solid #d6a0494d;border-radius:4px;color:var(--gold)}
+.mac-notice>svg{margin-top:2px}
+.mac-notice p{font-size:15px;line-height:1.5;color:#dad2bf}
+.mac-notice strong{color:#f3d9a7}
+#mac-toggle{display:flex;align-items:center;gap:7px;min-height:44px;text-align:left;font-size:15px;line-height:1.4;padding:7px 0}
+#mac-toggle:hover,#mac-guide .action:hover{color:var(--paper)}
+#mac-toggle svg{width:16px;transition:transform .24s}
+#mac-toggle[aria-expanded=true] svg,#mac-guide button svg{transform:rotate(180deg)}
+#mac-guide{padding:clamp(18px,3vw,40px);margin-bottom:28px;border:1px solid var(--line);border-radius:6px;background:#111719;overflow-wrap:anywhere}
+#mac-heading{scroll-margin-top:24px;width:fit-content}
+#mac-guide h3{margin:22px 0 10px;color:#edce95}
+#mac-guide p+p{margin-top:10px}
+#mac-guide strong{color:var(--paper)}
+.mac-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%}
+#mac-guide code,#mac-guide blockquote{margin:12px 0;background:var(--base);padding:12px 14px}
+#mac-guide code{display:block;color:#ecd3a4;font-size:14px;user-select:all;border-radius:4px}
+#mac-guide blockquote{border-left:2px solid var(--gold);color:#c3c6c5;font-size:15px}
+#mac-guide blockquote strong{display:block;margin-bottom:4px}
+.mac-actions{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:18px}
+.mac-actions .action{min-height:44px}
+@media(max-width:900px){.mac-steps{display:block}}
+@media(max-width:420px){.mac-notice{padding:11px 10px 0;gap:8px}.mac-notice p,#mac-toggle{font-size:14px}}
 #progress:empty{display:none}
 @media(max-width:940px){
  .dl .system{gap:13px}

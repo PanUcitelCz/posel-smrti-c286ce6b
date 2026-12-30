@@ -441,10 +441,54 @@ function platform([id,name,sub,path]){
  (d?'<dl>'+[['Instalátor',d.setup],['Herní data ke stažení',d.download],['Hra po instalaci',d.installed]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>':'')+
  '<div id="'+id+'"><button class="btn" disabled>Připravujeme pro '+name+'</button></div></article>'
 }
+function macGuide(file,hash){
+ const mac=$('#mac')
+ mac.querySelector('a').setAttribute('aria-describedby','mac-warning')
+ mac.insertAdjacentHTML('afterend',`
+  <aside class="mac-notice">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 20h20L12 2ZM12 9v5m0 3v.1"/></svg>
+   <div><p id="mac-warning"><strong>Instalace na vlastní riziko.</strong> Apple neověřil instalátor ani hru. Mac může první spuštění zablokovat.</p>
+   <button id="mac-toggle" aria-expanded="false" aria-controls="mac-guide">Jak ověřit ZIP a otevřít aplikaci ${sym('ChevronDown')}</button></div>
+  </aside>`)
+ $('.dl').insertAdjacentHTML('afterend',`
+  <section id="mac-guide" aria-labelledby="mac-heading" hidden>
+   <h2 tabindex="-1" id="mac-heading">První spuštění na Macu</h2>
+   <div class="mac-steps">
+    <div><h3>1. Ověřte stažený ZIP</h3>
+     <p>Než soubor <strong>${file}</strong> rozbalíte, porovnejte jeho kontrolní součet SHA-256 s hodnotou níže. Pokud máte ZIP ve složce Stažené soubory, můžete v Terminálu použít tento příkaz.</p>
+     <code>shasum -a 256 ~/Downloads/${file}</code>
+     <p>Očekávaný výsledek před názvem souboru</p>
+     <code>${hash}</code>
+     <p><strong>Pokud se liší byť jediný znak, nepokračujte.</strong> Shoda potvrzuje, že máte stejný soubor jako na webu. Sama o sobě nezaručuje bezpečnost aplikace.</p>
+    </div>
+    <div><h3>2. Zkontrolujte hlášku macOS</h3>
+     <p>Pokud zdroji důvěřujete a součet souhlasí, rozbalte ZIP a otevřete <strong>PoselSmrti-Setup</strong>. Může se zobrazit toto upozornění.</p>
+     <blockquote><strong>Soubor PoselSmrti-Setup nebyl otevřen</strong>Společnosti Apple se nepodařilo ověřit, že soubor PoselSmrti-Setup neobsahuje malware, který by mohl poškodit váš Mac nebo narušit vaše soukromí.</blockquote>
+     <p>V tomto případě Apple nemohl aplikaci ověřit. <strong>Pokud Mac zjistí malware, ohlásí poškozený soubor nebo varuje, že aplikace poškodí počítač, aplikaci neotevírejte ani nepovolujte výjimku.</strong></p>
+    </div>
+   </div>
+   <h3>3. Rozhodněte o výjimce pro tuto aplikaci</h3>
+   <p>U výše uvedené hlášky klikněte na <strong>Hotovo</strong>. V nabídce Apple otevřete <strong>Nastavení systému → Soukromí a zabezpečení</strong>. Dole u názvu <strong>PoselSmrti-Setup</strong> klikněte na <strong>Přesto otevřít</strong>. Tlačítkem <strong>Otevřít</strong> potvrďte výjimku jen tehdy, pokud zdroji důvěřujete.</p>
+   <p>Výjimka platí jen pro instalátor. Pokud Mac při prvním spuštění neověří ani samotnou hru, zkontrolujte její název a původ a rozhodněte o ní zvlášť.</p>
+   <div class="mac-actions"><a href="https://support.apple.com/cs-cz/102445" class="action" target="_blank" rel="noopener noreferrer">Návod podpory Apple ${sym('ArrowUpRight')}</a>
+    <button class="action">Zavřít návod ${sym('ChevronDown')}</button>
+   </div>
+  </section>`)
+ const toggle=$('#mac-toggle'), guide=$('#mac-guide')
+ function show(open){
+  guide.hidden=!open
+  toggle.setAttribute('aria-expanded',String(open))
+  const target=open?$('#mac-heading'):toggle
+  target.focus({preventScroll:true})
+  target.scrollIntoView({block:open?'start':'center'})
+ }
+ toggle.onclick=()=>show(guide.hidden)
+ guide.querySelector('button').onclick=()=>show(false)
+}
 async function downloads(){
  main.innerHTML='<div class="wrap">'+intro('Stáhnout hru','Kompletní hra se všemi šesti kapitolami a českým dabingem. Vyberte si instalátor pro svůj systém.','Testovací vydání · 15.3.11 RC1')+
  '<div class="dl">'+platforms.map(platform).join('')+'</div><p id="progress" role="status">Ověřuji stav vydání…</p>'+
- '<div class="timeline"><div class="entry"><h2>Instalace</h2><div><p>Na cílovém disku doporučujeme 16 GB volného místa včetně rezervy. Velikosti uvádíme v desetinných MB a GB. Na Macu rozbalte ZIP a otevřete aplikaci PoselSmrti-Setup. Na Windows spusťte instalátor EXE.</p><p>Zvolte cílovou složku. Instalátor zkontroluje volné místo a stáhne 14 balíčků pro váš systém včetně původních nahrávek. Každý ověří pomocí SHA-256. Po přerušení spusťte instalátor znovu a vyberte stejnou složku.</p></div></div><div class="entry"><h2>Aktualizace</h2><div><p><strong>Přecházíte ze starší verze?</strong> Verzi 15.3.11 RC1 nainstalujte jednou ručně. Spusťte hru z nové složky. Pozice i nastavení zůstanou dostupné pod stejným uživatelským účtem.</p><p>Při dalším vydání se v hlavní nabídce objeví přehled změn. Volbou <strong>Aktualizovat nyní</strong> stáhnete jen změněné soubory, pokud je pro vaši verzi připravený balíček. Volbou <strong>Později</strong> odložíte nabídku do příštího spuštění. Hrát lze i bez připojení.</p><p>Hra ověří podpis a stažené soubory, zálohuje pozice i nastavení a sama se restartuje. Pokud nová verze nenaběhne do menu, obnoví předchozí verzi. Když přímá aktualizace není k dispozici, použijte instalátor výše.</p></div></div><div class="entry"><h2>Před spuštěním</h2><div><p>Při prvním spuštění může kontrola hry na Macu trvat déle než minutu. Vyčkejte, než se objeví hlavní nabídka.</p><p>Aplikace pro Mac má místní podpis bez notarizace Apple. Instalátor pro Windows nemá ověřený podpis vydavatele. Systém proto může spuštění zablokovat.</p><p>Verze pro Windows byla vyzkoušena přes Wine. Ověření zvuku a grafických ovladačů na skutečném PC nás ještě čeká. Pro test všech kapitol je v instalaci program KontrolaKapitol.exe.</p></div></div></div></div>'
+ '<div class="timeline"><div class="entry"><h2>Instalace</h2><div><p>Na cílovém disku doporučujeme 16 GB volného místa včetně rezervy. Velikosti uvádíme v desetinných MB a GB. Na Macu nejprve ověřte stažený ZIP podle návodu u tlačítka pro stažení. Na Windows spusťte instalátor EXE.</p><p>Zvolte cílovou složku. Instalátor zkontroluje volné místo a stáhne 14 balíčků pro váš systém včetně původních nahrávek. Každý ověří pomocí SHA-256. Po přerušení spusťte instalátor znovu a vyberte stejnou složku.</p></div></div><div class="entry"><h2>Aktualizace</h2><div><p><strong>Přecházíte ze starší verze?</strong> Verzi 15.3.11 RC1 nainstalujte jednou ručně. Spusťte hru z nové složky. Pozice i nastavení zůstanou dostupné pod stejným uživatelským účtem.</p><p>Při dalším vydání se v hlavní nabídce objeví přehled změn. Volbou <strong>Aktualizovat nyní</strong> stáhnete jen změněné soubory, pokud je pro vaši verzi připravený balíček. Volbou <strong>Později</strong> odložíte nabídku do příštího spuštění. Hrát lze i bez připojení.</p><p>Hra ověří podpis a stažené soubory, zálohuje pozice i nastavení a sama se restartuje. Pokud nová verze nenaběhne do menu, obnoví předchozí verzi. Když přímá aktualizace není k dispozici, použijte instalátor výše.</p></div></div><div class="entry"><h2>Před spuštěním</h2><div><p>Při prvním spuštění může kontrola hry na Macu trvat déle než minutu. Vyčkejte, než se objeví hlavní nabídka.</p><p>Instalátor i hra pro Mac mají místní podpis bez ověření společností Apple. Instalátor pro Windows nemá ověřený podpis vydavatele. Systém proto může spuštění zablokovat.</p><p>Verze pro Windows byla vyzkoušena přes Wine. Ověření zvuku a grafických ovladačů na skutečném PC nás ještě čeká. Pro test všech kapitol je v instalaci program KontrolaKapitol.exe.</p></div></div></div></div>'
  const p=$('#progress')
  try{
   const res=await fetch('vydani.json',{cache:'no-store'})
@@ -457,6 +501,7 @@ async function downloads(){
    const hash=release.sha256[file]
    if(!/^[a-f0-9]{64}$/.test(hash))throw Error()
    $('#'+id).innerHTML='<a class="btn fill" href="https://github.com/PanUcitelCz/posel-smrti-c286ce6b/releases/download/v'+release.version+'/'+file+'"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg>Stáhnout pro '+(id==='mac'?'Mac · ZIP':'Windows · EXE')+'</a><details><summary>Kontrolní součet SHA-256 '+sym('ChevronDown')+'</summary><code>'+hash+'</code></details>'
+   if(id==='mac')macGuide(file,hash)
   }
   p.textContent=''
  }catch{p.innerHTML='Stav vydání se nepodařilo načíst. <a class="action" href="https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout">Otevřít stránku instalátorů online</a>'}
