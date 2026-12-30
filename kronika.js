@@ -33,6 +33,7 @@ function stopPlayback(){
  v.pause()
  v.onvolumechange=null
  v.removeAttribute('src')
+ v.replaceChildren()
  v.load()
 }
 const chapters=['Návrat budoucího','Zpět za světlem','Skryté dědictví','Zapomenuté pouto','Zpověď pravdy','Pohleď skrze zrcadlo']
@@ -54,7 +55,8 @@ const inChapter=(x,ch)=>!ch || (x.chapters||[x.chapter]).includes(ch)
 const preview=(x,c,fn)=>({id:c+'-'+x.id,chapters:fn.chapter?[fn.chapter]:x.chapters,chapter:fn.chapter||x.chapter,title:x.title||x.name,category:x.category||x.kind,thumb:x.thumb,video:fn.src,label:fn.name,original:fn.original,parent:x,actor:!!x.name})
 const clips=[...scenes.filter(s=>s.video).map(s=>preview(s,'s',{src:s.video,name:s.category})),...characters.flatMap(c=>c.animations.map((a,i)=>preview(c,'a'+i,a)))]
 const lists={lokace:scenes,postavy:characters,predmety:items,rozhovory:talks,animace:clips}
-let page='uvod', ch=0, query='', category='', visible=[], selected=-1, view='', zoom=1
+let viewer=null
+let page='uvod', ch=0, query='', category='', visible=[], selected=-1, view=''
 const rows=(list,type)=>list.map(x=>card(x,type)).join('')
 function card(x,type){
  const video=x.video||x.animations?.length
@@ -246,7 +248,7 @@ function home(){
 }
 function library(){
  const info={
- lokace:'Tažením dělicí čáry porovnáte originál s remasterem. Šipkami přejdete na další scénu. Tlačítkem přehrávání na náhledu spustíte animaci.',
+ lokace:'Posuvníkem porovnáte originál s remasterem. Volba Plná kvalita načte detailní snímek. Tlačítkem 1 : 1 si prohlédnete jednotlivé detaily a šipkami přejdete na další scénu.',
  postavy:'Prohlédněte si herní modely, portréty v rozhovorech a ukázky pohybu. U vedlejších rolí najdete i obrazy a filmové záběry.',
  predmety:'Prozkoumejte původní ikony a jejich současnou podobu v inventáři. Podrobnosti mohou prozradit řešení hádanek.',
  rozhovory:'Rejstřík '+talks.length+' rozhovorů a '+count(talks.reduce((n,x)=>n+x.count,0))+' replik. Hledejte podle místa, postavy nebo názvu rozhovoru. Délka vychází z nahrávek replik.',
@@ -291,7 +293,8 @@ function filter(save=false){
 }
 function openDetail(i,keep=false,requested=''){
  if(!visible[i]||page==='rozhovory')return
- stopPlayback();selected=i;zoom=1
+ viewer?.dispose()
+ stopPlayback();selected=i
  const x=visible[i], actor=!!x.name, item=page==='predmety'
  const video=x.video, action=x.animations||[]
  if(!keep||!['after','before','compare','movie','game'].includes(view)||view==='movie'&&!video)view=page==='animace'?'movie':x.before?'compare':'after'
@@ -318,7 +321,7 @@ function openDetail(i,keep=false,requested=''){
  main.innerHTML='<article id="detail" class="wrap" aria-labelledby="heading">'+
  '<div class="crumb"><a id="back" class="action" href="'+esc(source)+'">'+sym('ArrowLeft')+esc(title[parent]||title[page])+'</a><div class="steps" role="group" aria-label="Procházení galerie">'+navStep('previous',-1,'Předchozí','←','ChevronLeft')+'<span role="status">'+(i+1)+' / '+visible.length+'</span>'+navStep('next',1,'Další','→','ChevronRight')+'</div></div>'+
  '<div class="detail-title"><div class="stamp">'+(meta?title[page]:esc((showCh(x)?'Kapitola '+showCh(x)+' · ':'')+sub))+'</div><h1 id="heading">'+name+'</h1>'+tool('copy','Kopírovat odkaz','Link2')+'</div>'+
- '<div class="'+(meta?'bio':'wide')+'"><div class="gallery"><div class="stage '+(item?'item':actor?'actor':'')+'"></div><div class="controls">'+(page==='animace'?more:'<div class="choices">'+pairs.map(([k,t])=>choice('view',k,t,view)).join('')+'</div>')+'<div id="scale" class="steps">'+tool('out','Oddálit','Minus')+'<span>1×</span>'+tool('in','Přiblížit','Plus')+tool('reset','Původní velikost','RotateCcw')+'</div></div></div>'+meta+'</div>'+videos+'</article>'
+ '<div class="'+(meta?'bio':'wide')+'"><div class="gallery"><div class="stage '+(item?'item':actor?'actor':'')+'"></div><div class="controls">'+(page==='animace'?more:'<div class="choices">'+pairs.map(([k,t])=>choice('view',k,t,view)).join('')+'</div>')+viewerToolbar()+'</div></div>'+meta+'</div>'+videos+'</article>'
  $('#copy').onclick=async e=>{
    const button=e.currentTarget
    const dest=location.href
@@ -342,6 +345,7 @@ function openDetail(i,keep=false,requested=''){
  $('#back').onclick=e=>{
    if(history.state?.from&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();history.back()}
  }
+ viewer=setupViewer(x,actor||item)
  $('#previous').onclick=()=>step(-1)
  $('#next').onclick=()=>step(1)
  $$('[data-view]').forEach(t=>t.onclick=()=>{
@@ -349,66 +353,32 @@ function openDetail(i,keep=false,requested=''){
    const plays=view==='movie'||view.startsWith('clip')
    history.replaceState(history.state,'',url(page,x.id)+(plays?'&prehrat='+view:''))
    render(true)
-   if(plays) $('.gallery').scrollIntoView({block:'nearest',behavior:prefersMotion.matches?'smooth':'instant'})
+   if(plays&&!expanded()) $('.gallery').scrollIntoView({block:'nearest',behavior:prefersMotion.matches?'smooth':'instant'})
  })
- $('#in').onclick=()=>size(.5);$('#out').onclick=()=>size(-.5);$('#reset').onclick=()=>size(0)
- function size(delta){
-   const stage=$('.stage'),panel=stage.firstElementChild,was=zoom
-   zoom=delta?Math.max(1,Math.min(4,zoom+delta)):1
-   const x=(stage.scrollLeft+stage.clientWidth/2)/was,y=(stage.scrollTop+stage.clientHeight/2)/was
-   panel.style.width=panel.style.height=(100*zoom)+'%'
-   stage.scrollLeft=x*zoom-stage.clientWidth/2;stage.scrollTop=y*zoom-stage.clientHeight/2
-   $('#scale span').textContent=String(zoom).replace('.',',')+'×'
-   $('#out').disabled=$('#reset').disabled=zoom===1;$('#in').disabled=zoom===4
- }
  function render(play){
   const stage=$('.stage'),movie=view==='movie'||view.startsWith('clip'),split=actor||item
   $$('[data-view]').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.view===view)))
   stage.classList.toggle('playing',movie)
-  $('#scale').style.display=movie?'none':'flex'
+  viewer.reset()
   stopPlayback()
   $('.track')?.remove()
   if(movie){
     const file=view==='movie'?video:action[Number(view.slice(4))].src
-    const src=file+'?v=154d'
-    stage.innerHTML='<video controls playsinline loop preload="metadata" aria-label="'+esc(x.name||x.title)+'" poster="'+esc(x.thumb||x.after)+'" src="'+esc(src)+'"></video>'
-    const v=stage.firstElementChild
-    v.volume=volume
-    v.muted=quiet
-    v.onvolumechange=()=>{quiet=v.muted;volume=v.volume}
-    v.onerror=()=>{if(v.hasAttribute('src'))stage.innerHTML='<p class="empty">Video nelze přehrát. <a class="action" href="'+esc(src)+'">Otevřít soubor</a></p>'}
-    if(play||page==='animace'||requested)v.play().catch(()=>{
-      if(!v.isConnected||!v.paused||v.error)return
-      const start=document.createElement('button')
-      start.className='start-video btn fill'
-      start.innerHTML=sym('Play')+' Přehrát'
-      start.onclick=()=>v.play().catch(()=>{})
-      v.addEventListener('play',()=>start.remove(),{once:true})
-      stage.append(start)
-    })
+    viewer.movie(file,play||page==='animace'||!!requested)
     const status=document.createElement('span')
     status.className='track'
     status.textContent=voices.has(file)?'Český dabing a ruchy':sound.has(file)?'Zvuk prostředí':'Bez zvukové stopy'
-    $('.controls').append(status)
+    $('.media-line').prepend(status)
   }else if(view==='compare'&&split){
     stage.innerHTML='<div class="sidebyside"><div><img src="'+x.before+'" alt="Původní podoba"><span class="tag">'+esc(x.beforeLabel||'Originál')+'</span></div><div><img src="'+x.after+'" alt="Nová podoba"><span class="tag end">Remaster</span></div></div>'
   }else if(view==='compare'){
    stage.innerHTML='<div class="compare"><img src="'+x.after+'" alt="Remaster"><img class="prev" src="'+x.before+'" alt="Originál"><input type="range" min="0" max="100" step="0.1" value="50" aria-label="Poměr původní a nové scény"><div class="mark"><b>'+sym('ChevronLeft')+sym('ChevronRight')+'</b></div><span class="tag">Originál</span><span class="tag end">Remaster</span></div>'
-   $('.compare input').oninput=e=>$('.compare').style.setProperty('--pos',e.target.value+'%')
   }else stage.innerHTML='<img class="single" src="'+esc(x[view])+'" alt="'+esc(x.title||x.name)+'">'
-  if(!movie){
-    size(0)
-    const images=[...stage.querySelectorAll('img')]
-    const panel=stage.firstElementChild
-    stage.setAttribute('aria-busy','true')
-    Promise.all(images.map(img=>img.decode?.().catch(()=>{}))).then(()=>{
-     if(stage.firstElementChild===panel)stage.removeAttribute('aria-busy')
-    })
-  }else stage.removeAttribute('aria-busy')
+  if(!movie)viewer.picture(view)
   if(play)reveal(stage.firstElementChild)
  }
  render(keep&&view==='movie')
- reveal($('#detail'))
+ if(!expanded())reveal($('#detail'))
 }
 function step(d){
  const x=visible[selected+d]
@@ -421,9 +391,11 @@ function step(d){
    const destination=button.disabled?$(d>0?'#previous':'#next'):button
    destination.focus({preventScroll:true})
  }
+ if(expanded()){$('#fullscreen').focus({preventScroll:true});return}
  if($('#heading').getBoundingClientRect().top<$('header').getBoundingClientRect().bottom)window.scrollTo(0,0)
 }
 window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&expanded()){e.preventDefault();closeExpanded();return}
  if(selected<0||menuOpen()||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input, video, select, textarea'))return
  if(e.key==='Escape'){e.preventDefault();$('#back').click()}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
@@ -477,6 +449,12 @@ async function downloads(){
   }
   p.textContent=''
  }catch{p.innerHTML='Stav vydání se nepodařilo načíst. <a class="action" href="https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout">Otevřít stránku instalátorů online</a>'}
+}
+$('#privacy-button').onclick=e=>{
+ const panel=$('#privacy')
+ panel.hidden=!panel.hidden
+ e.currentTarget.setAttribute('aria-expanded',String(!panel.hidden))
+ if(!panel.hidden)panel.scrollIntoView({block:'nearest',behavior:prefersMotion.matches?'smooth':'instant'})
 }
 const menu=$('#menu'),nav=$('#nav')
 const sparks=$$('.soul-key .spark')
@@ -598,6 +576,9 @@ main.addEventListener('click',e=>{
  route()
 })
 function route(){
+ if(expanded())closeExpanded(false)
+ viewer?.dispose()
+ viewer=null
  heroSession?.dispose()
  heroSession=null
  const [name,search]=location.hash.slice(1).split('?'),p=new URLSearchParams(search)

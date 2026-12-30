@@ -15,14 +15,16 @@
 <meta property="og:image:height" content="1440">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="key.png?v=2">
-<link rel="stylesheet" href="kronika.css?v=154j">
+<link rel="stylesheet" href="kronika.css?v=154k">
 <link rel="preload" href="catalog/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script defer src="data.js?v=154d"></script>
 <script defer src="catalog.js"></script>
 <script defer src="velikosti.js?v=154d"></script>
 <script defer src="hra.js?v=154d"></script>
 <script defer src="zvuk.js?v=154d"></script>
-<script defer src="kronika.js?v=154j"></script>
+<script defer src="rozliseni.js?v=154k"></script>
+<script defer src="prohlizec.js?v=154k"></script>
+<script defer src="kronika.js?v=154k"></script>
 </head>
 <body data-stone="green">
 <a href="#obsah" class="skip" data-jump="obsah">Přejít na obsah</a>
@@ -54,7 +56,8 @@
       </div>
       <section class="testing" aria-labelledby="author-title">
         <h2 class="stamp" id="author-title">Slovo autora</h2>
-        <p>Jsem fullstack programátor a remaster vyvíjím v Unity. Hodně mi při tom pomáhá generativní AI, hlavně Codex a Claude. Kdybych měl víc zkušeností s 3D modelováním, mohly by postavy vypadat ještě přirozeněji.</p>
+        <p>Jsem fullstack programátor a remaster vyvíjím v Unity. Hodně mi při tom pomáhá generativní AI, hlavně Codex a Claude. Kdybych měl víc zkušeností s 3D modelováním, postavy by mohly vypadat přirozeněji.</p>
+        <p>Chcete se přidat? Pokud byste chtěli upravit modely postav, vytvořit pro ně animace nebo hru otestovat, já i celá komunita budeme moc rádi.</p>
         <a class="action" href="#stahnout">Stáhnout testovací verzi <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
       </section>
       <section class="thanks" aria-labelledby="thanks-title">
@@ -65,8 +68,13 @@
     <div class="footline">
       <p>Neoficiální fanouškovský remaster. Kronika prozrazuje i závěr příběhu.</p>
       <a href="#novinky">Verze 15.3.9 · RC1</a>
+      <button type="button" id="privacy-button" aria-controls="privacy" aria-expanded="false">Cookies a soukromí</button>
       <button type="button" data-jump="top">Zpět nahoru <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
     </div>
+    <section id="privacy" aria-labelledby="privacy-button" hidden>
+      <p>Kronika neukládá cookies a nepoužívá reklamní ani analytické nástroje. Volba kvality zůstává jen v paměti otevřené stránky. Filtry jsou součástí adresy a při návratu do galerie se využívá historie prohlížeče.</p>
+      <p>Web i soubory hostuje GitHub. Při návštěvě GitHub Pages ukládá GitHub z bezpečnostních důvodů IP adresu. Při načítání velkých snímků, videí a instalačních souborů se prohlížeč připojuje také přímo ke službě GitHub Releases. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Ochrana soukromí na GitHubu</a></p>
+    </section>
   </div>
 </footer>
 </body></html>

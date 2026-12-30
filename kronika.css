@@ -562,3 +562,82 @@ footer .wrap{font-size:14px}
 }
 
 .start-video{position:absolute;top:50%;left:50%;translate:-50% -50%;box-shadow:0 6px 24px #000b}
+
+/* Navigace navazuje na tlačítko stažení. */
+.bar>nav{margin-left:auto}
+#privacy{border-top:1px solid var(--line);padding:20px 0 28px}
+#privacy p{max-width:96ch;color:#b6beba}
+#privacy a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+#privacy p+p{margin-top:8px}
+#privacy-button[aria-expanded=true]{color:var(--paper)}
+@media(max-width:700px){.footline{column-gap:14px}.footline button,.footline a{font-size:12px}}
+@media(max-width:389px){.footline a{flex-basis:100%}.footline{justify-content:space-between;row-gap:0}}
+
+/* Zobrazení snímku v plném rozlišení */
+.gallery [hidden]{display:none}
+.gallery{container-type:inline-size}
+.media-line,.resolution{display:flex;align-items:center;gap:12px;min-width:0}
+.media-line{flex:1 1 auto;justify-content:flex-end;flex-wrap:wrap}
+.resolution{gap:9px}
+#dimensions{font-variant-numeric:tabular-nums;color:#c5c7c3;font-size:12px;white-space:nowrap;line-height:1.35}
+#quality,#fullscreen,#pixels{width:auto;gap:7px;min-width:40px;padding:0 10px;font-size:13px;white-space:nowrap}
+#fullscreen svg,#quality svg{width:17px;height:17px}
+#quality[aria-pressed=true],#pixels[aria-pressed=true]{background:#373228;border-color:#c49d57;color:#ffe0a2}
+#scale{gap:5px}
+#scale span{min-width:3.2em;text-align:center;padding:0;font-variant-numeric:tabular-nums}
+.stage.small-source{display:grid;place-items:center}
+.stage.magnified{overscroll-behavior:contain;user-select:none;cursor:grab}
+.stage.dragging{cursor:grabbing}
+.magnified .compare .prev{clip-path:inset(0 calc(100% - var(--handle)) 0 0)}
+.magnified .compare .tag{display:none}
+.magnified .compare .mark{left:var(--handle)}
+.magnified .compare .mark b{top:var(--handle-y)}
+.magnified .compare input{left:var(--shift);width:var(--visible-width);clip-path:inset(0 calc(100% - var(--pos) - 25px) 0 calc(var(--pos) - 25px))}
+html.expanded,html.expanded body{overflow:hidden}
+html.expanded main{background:#040606}
+html.expanded #detail{transform:none!important;animation:none!important}
+html.expanded .gallery{border-radius:0;border:0;position:fixed;inset:0;z-index:20;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:100%;background:#090c0e}
+html.expanded .gallery .stage{height:100%;min-height:0;max-height:none}
+html.expanded .controls{padding-bottom:calc(10px + var(--bottom));padding-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
+@container (max-width:1140px){
+ #fullscreen span{display:none}
+ #fullscreen{padding:0;min-width:42px}
+ .media-line{gap:8px}
+ .resolution{gap:7px}
+}
+@container (max-width:1020px){
+ .controls{justify-content:center}
+ .media-line{justify-content:center;flex-basis:100%}
+}
+@container (max-width:600px){
+ .media-line{gap:7px;justify-content:space-between}
+ .media-line .track{font-size:12px}
+ .media-line:has(#scale:not([hidden])) .resolution{flex:1 0 100%;justify-content:space-between}
+ .media-line:has(#scale:not([hidden])) .resolution:has(#quality[hidden]){display:none}
+ .media-line:has(#scale[hidden]) .track{flex:1 0 100%}
+ #quality{padding-inline:9px;min-height:40px}
+ #scale{gap:3px}#scale span{min-width:2.6em}
+ #fullscreen{min-height:44px}
+ #dimensions{font-size:12px}
+ #pixels{padding:0;min-width:44px}
+}
+@container (max-width:340px){
+ #quality{font-size:12px;gap:4px;padding-inline:6px}
+ .media-line{column-gap:5px}
+ #dimensions{font-size:11px}
+ #scale span{min-width:2.4em;font-size:11px}
+ #scale .tool,#fullscreen{min-width:40px;width:40px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ html.expanded .controls{flex-wrap:nowrap;gap:6px;justify-content:space-between;padding:4px max(5px,env(safe-area-inset-right)) calc(4px + var(--bottom)) max(5px,env(safe-area-inset-left))}
+ html.expanded .controls .choices{overflow-x:auto;flex-wrap:nowrap;width:auto;scrollbar-width:none;min-width:0}
+ html.expanded .controls .choices button{padding-inline:7px;min-height:39px;font-size:12px}
+ html.expanded .media-line{flex:0 0 auto;gap:6px;flex-wrap:nowrap}
+ html.expanded .media-line .track,html.expanded .media-line #dimensions,html.expanded #scale span{display:none}
+ html.expanded .media-line .resolution{flex:0 0 auto}
+ html.expanded #scale{gap:2px}
+ html.expanded #scale .tool{width:40px;min-width:40px}
+ html.expanded #fullscreen span{display:none}
+ html.expanded #quality{font-size:12px}
+ html.expanded #quality svg{display:none}
+}
