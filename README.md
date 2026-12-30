@@ -6,7 +6,7 @@ Fanouškovský remaster hry od Future Games. Procházejte všech šest kapitol, 
 
 ## Testovací vydání 15.3.9 RC1
 
-[Instalace pro macOS a Windows](https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout) obsahuje všech šest kapitol s českým dabingem. Doporučujeme alespoň 16 GB volného místa. Instalační program kontroluje otisky SHA-256 jednotlivých balíčků. Odkazy na instalátory se zobrazí po ověření nahraných balíčků.
+[Instalace pro macOS a Windows](https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout) obsahuje všech šest kapitol s českým dabingem. Doporučujeme alespoň 16 GB volného místa. Instalační program kontroluje otisky SHA-256 jednotlivých balíčků. Každý instalátor vybere 14 balíčků pro daný systém. Při pokračování po přerušení vyberte stejnou složku.
 
 | Systém | Instalátor | Herní data ke stažení | Hra po instalaci |
 |---|---:|---:|---:|
@@ -15,6 +15,8 @@ Fanouškovský remaster hry od Future Games. Procházejte všech šest kapitol, 
 
 Na webu najdete zmenšené ukázky v rozlišení až 2 880 × 1 800 bodů. Všechna videa mají zvuk. V 75 ukázkách uslyšíte i český dabing. U samostatných gest jsme vybrali odpovídající repliku postavy. Rejstřík rozhovorů uvádí účastníky, délku a počet replik.
 
-## Poděkování
+## Tvůrci a poděkování
+
+Hlavním tvůrcem fanouškovského remasteru je Petr Breit. Děkujeme vývojářům ze studia Future Games za původního Posla smrti.
 
 Písmo EB Garamond a ikony Lucide používáme podle [licence písma](catalog/EB-Garamond-LICENSE.txt) a [licence ikon](catalog/Lucide-LICENSE.txt). Práva k původní hře náleží příslušným držitelům. Jde o nezávislý projekt.
