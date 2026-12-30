@@ -1,7 +1,8 @@
 {
+ "version": "15.3.10-rc1",
  "ready": true,
  "sha256": {
-  "PoselSmrti-Setup-Windows-x64.exe": "fe9ec8e34e38a2cb30abf2c4edde900fe62943f288e9b6b4d392e46baad92a9d",
-  "PoselSmrti-Setup-macOS-arm64.zip": "4c693d03815dc3954673d3274572c828d3b424767b755eb2d9129c10dc7f2c78"
+  "PoselSmrti-Setup-macOS-arm64.zip": "9d3e13478d43ff0fa0a417b50065558e5b1f75704c871330a49ce813f5eebf51",
+  "PoselSmrti-Setup-Windows-x64.exe": "dc920858c494553f0cb40d38dab50395a4c1cb9bc3bdd855305c63bfcdf4709b"
  }
 }

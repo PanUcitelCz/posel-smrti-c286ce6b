@@ -240,7 +240,7 @@ function setupViewer(entry,split){
   playMovie(play,t,rate,useMax)
  }
  function playMovie(play,position,rate,useMax){
-  const current=++revision,src=videoFile+'?v=154d'
+  const current=++revision,src=videoFile+'?v=15310a'
   const high=hi&&useMax?mediaUrl(hi):null
   playingMax=!!high
   sourceLabel(!!high)

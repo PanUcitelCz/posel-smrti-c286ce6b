@@ -66,7 +66,7 @@ function card(x,type){
  const label=x.animations?.length?x.animations.length:'Přehrát'
  const direct=type==='lokace'?'movie':type==='postavy'&&video?'clip'+(Math.max(0,x.animations.findIndex(a=>!a.original))):''
  const hasSound=sound.has(x.video)||x.animations?.some(a=>sound.has(a.src))
- return '<a class="card" href="'+url(type,x.id)+'"><div class="frame"><img loading="lazy" decoding="async" data-src="'+esc(x.thumb||x.after)+'?v=154d'+'" alt="">'+(video?'<i data-start="'+direct+'" title="Přehrát ukázku'+(hasSound?' se zvukem':'')+'">'+sym('Play')+label+'</i>':'')+'</div><div class="info"><h3>'+esc(x.title||x.name)+'</h3><span class="sub">'+esc(desc)+'</span></div></a>'
+ return '<a class="card" href="'+url(type,x.id)+'"><div class="frame"><img loading="lazy" decoding="async" data-src="'+esc(x.thumb||x.after)+'?v=15310a'+'" alt="">'+(video?'<i data-start="'+direct+'" title="Přehrát ukázku'+(hasSound?' se zvukem':'')+'">'+sym('Play')+label+'</i>':'')+'</div><div class="info"><h3>'+esc(x.title||x.name)+'</h3><span class="sub">'+esc(desc)+'</span></div></a>'
 }
 function url(type,id){
  const p=new URLSearchParams()
@@ -402,6 +402,9 @@ window.addEventListener('keydown',e=>{
 })
 function news(){
  const entries=[
+ ['media/scenes/I-10a8-hra-s.webp?v=15310a','Henry ve skleníku','U levého stolu Henry pracuje s hlínou v květináči. Když ho Samuel osloví, Henry se narovná, otočí se k němu a odpoví. Po rozloučení se vrátí k práci.','lokace?detail=I-10a8&prehrat=movie','Pustit ukázku'],
+ [scene('I-10a1').thumb,'Celý příběh od začátku','V nabídce Nová hra zvolte Hrát od začátku. Po úvodním filmu vás čeká první kapitola. Kdo chce vyzkoušet konkrétní část hry, najde všech šest kapitol pod volbou Výběr kapitoly pro testování.','stahnout','Stáhnout hru'],
+ ['key.png','Upozornění na novou verzi','Když vyjde nová verze pro oba systémy, hra na ni upozorní v hlavní nabídce. Můžete otevřít stránku se stažením, nebo upozornění odložit do příštího spuštění. Bez připojení můžete dál hrát.','stahnout','Jak aktualizovat'],
  [scene('I-10ad').thumb,'Menší instalace','Všech šest kapitol včetně českého dabingu zabere po instalaci 11,77 GB na Macu a 11,39 GB ve Windows. Nová komprese zachovává rozměry pozadí včetně 8K lokací. V tmavých pasážích filmů může při zvětšení mírně ubýt zrno.','stahnout','Vybrat instalátor'],
  ['novinky/hrobka.webp','Víko kamenné hrobky','Samuel nejdřív vystoupá na boční schod. Odtud se oběma rukama opře do víka a odsune ho.','postavy?detail=samuel&prehrat=clip8','Pustit ukázku'],
  ['novinky/kuchyne.webp','Bates v kuchyni','Při krájení stojí Bates čelem k pracovní desce. K Samuelovi se otáčí, když ho oslovíte.','postavy?detail=bates&prehrat=clip4','Pustit ukázku'],
@@ -415,7 +418,7 @@ function news(){
  [characters[0].thumb,'Postavy a jejich pohyb','V detailu postav najdete herní modely i portréty z rozhovorů. Pusťte si Samuelův klus, Louisovu práci se sekačkou nebo Richardův pokus v laboratoři.','postavy?detail=samuel','Samuel Gordon'],
  ['key.png','Inventář','Obnovené ikony si můžete prohlédnout vedle původních. Znakem Kroniky je klíč duší. Při každém kliknutí se barva jeho kamene v záhlaví změní.','predmety','Otevřít inventář']
  ]
- main.innerHTML='<div class="wrap timeline">'+intro('Co je nového','Výběr změn v testovacím vydání pro macOS a Windows.','Verze 15.3.9 · RC1')+
+ main.innerHTML='<div class="wrap timeline">'+intro('Co je nového','Výběr změn v testovacím vydání pro macOS a Windows.','Verze 15.3.10 · RC1')+
  entries.map(([image,heading,txt,dest,label])=>
   '<a class="entry" href="#'+dest+'"><div class="frame'+(image==='key.png'?' key':'')+'"><img loading="lazy" decoding="async" data-src="'+esc(image||scene(covers[0]).thumb)+'" alt="">'+(dest.includes('prehrat=')||dest.includes('animace?')?'<i>'+sym('Play')+'</i>':'')+'</div><div><h2>'+esc(heading)+'</h2><p>'+esc(txt)+'</p><span class="action">'+esc(label)+sym('ArrowRight')+'</span></div></a>'
  ).join('')+'</div>'
@@ -432,9 +435,9 @@ function platform([id,name,sub,path]){
  '<div id="'+id+'"><button class="btn" disabled>Připravujeme pro '+name+'</button></div></article>'
 }
 async function downloads(){
- main.innerHTML='<div class="wrap">'+intro('Stáhnout hru','Kompletní hra se všemi šesti kapitolami a českým dabingem. Vyberte si instalátor pro svůj systém.','Testovací vydání · 15.3.9 RC1')+
+ main.innerHTML='<div class="wrap">'+intro('Stáhnout hru','Kompletní hra se všemi šesti kapitolami a českým dabingem. Vyberte si instalátor pro svůj systém.','Testovací vydání · 15.3.10 RC1')+
  '<div class="dl">'+platforms.map(platform).join('')+'</div><p id="progress" role="status">Ověřuji stav vydání…</p>'+
- '<div class="timeline"><div class="entry"><h2>Instalace</h2><div><p>Na cílovém disku doporučujeme 16 GB volného místa včetně rezervy. Velikosti uvádíme v desetinných MB a GB. Na Macu rozbalte ZIP a otevřete aplikaci PoselSmrti-Setup. Na Windows spusťte instalátor EXE.</p><p>Zvolte cílovou složku. Instalátor zkontroluje volné místo a stáhne 14 balíčků pro váš systém včetně původních nahrávek. Každý ověří pomocí SHA-256. Po přerušení spusťte instalátor znovu a vyberte stejnou složku.</p></div></div><div class="entry"><h2>Před spuštěním</h2><div><p>Při prvním spuštění může kontrola hry na Macu trvat déle než minutu. Vyčkejte, než se objeví hlavní nabídka.</p><p>Aplikace pro Mac má místní podpis bez notarizace Apple. Instalátor pro Windows nemá ověřený podpis vydavatele. Systém proto může spuštění zablokovat.</p><p>Verze pro Windows byla vyzkoušena přes Wine. Ověření zvuku a grafických ovladačů na skutečném PC nás ještě čeká. Pro test všech kapitol je v instalaci program KontrolaKapitol.exe.</p></div></div></div></div>'
+ '<div class="timeline"><div class="entry"><h2>Instalace</h2><div><p>Na cílovém disku doporučujeme 16 GB volného místa včetně rezervy. Velikosti uvádíme v desetinných MB a GB. Na Macu rozbalte ZIP a otevřete aplikaci PoselSmrti-Setup. Na Windows spusťte instalátor EXE.</p><p>Zvolte cílovou složku. Instalátor zkontroluje volné místo a stáhne 14 balíčků pro váš systém včetně původních nahrávek. Každý ověří pomocí SHA-256. Po přerušení spusťte instalátor znovu a vyberte stejnou složku.</p></div></div><div class="entry"><h2>Aktualizace</h2><div><p>Máte starší verzi? Stáhněte si nový instalátor a spusťte ho po ukončení hry. Nainstaluje celou hru do samostatné složky. Stávající instalaci ponechá na místě.</p><p>Od verze 15.3.10 RC1 hra při spuštění kontroluje, zda je k dispozici novější vydání. Tlačítko Stáhnout na webu otevře tuto stránku. Volbou Připomenout příště upozornění odložíte. Hrát můžete i bez internetu.</p></div></div><div class="entry"><h2>Před spuštěním</h2><div><p>Při prvním spuštění může kontrola hry na Macu trvat déle než minutu. Vyčkejte, než se objeví hlavní nabídka.</p><p>Aplikace pro Mac má místní podpis bez notarizace Apple. Instalátor pro Windows nemá ověřený podpis vydavatele. Systém proto může spuštění zablokovat.</p><p>Verze pro Windows byla vyzkoušena přes Wine. Ověření zvuku a grafických ovladačů na skutečném PC nás ještě čeká. Pro test všech kapitol je v instalaci program KontrolaKapitol.exe.</p></div></div></div></div>'
  const p=$('#progress')
  try{
   const res=await fetch('vydani.json',{cache:'no-store'})
@@ -442,10 +445,11 @@ async function downloads(){
   const release=await res.json()
   if(!p.isConnected)return
   if(!release.ready){p.textContent='Balíčky se nahrávají a ověřují. Obě instalačky budou ke stažení po dokončení kontroly.';return}
+  if(typeof release.version!=='string'||!/^\d+\.\d+\.\d+(?:-rc[1-9]\d*)?$/.test(release.version))throw Error()
   for(const [id,file] of [['mac','PoselSmrti-Setup-macOS-arm64.zip'],['win','PoselSmrti-Setup-Windows-x64.exe']]){
    const hash=release.sha256[file]
    if(!/^[a-f0-9]{64}$/.test(hash))throw Error()
-   $('#'+id).innerHTML='<a class="btn fill" href="https://github.com/PanUcitelCz/posel-smrti-c286ce6b/releases/download/v15.3.9-rc1/'+file+'"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg>Stáhnout pro '+(id==='mac'?'Mac · ZIP':'Windows · EXE')+'</a><details><summary>Kontrolní součet SHA-256 '+sym('ChevronDown')+'</summary><code>'+hash+'</code></details>'
+   $('#'+id).innerHTML='<a class="btn fill" href="https://github.com/PanUcitelCz/posel-smrti-c286ce6b/releases/download/v'+release.version+'/'+file+'"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg>Stáhnout pro '+(id==='mac'?'Mac · ZIP':'Windows · EXE')+'</a><details><summary>Kontrolní součet SHA-256 '+sym('ChevronDown')+'</summary><code>'+hash+'</code></details>'
   }
   p.textContent=''
  }catch{p.innerHTML='Stav vydání se nepodařilo načíst. <a class="action" href="https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout">Otevřít stránku instalátorů online</a>'}
