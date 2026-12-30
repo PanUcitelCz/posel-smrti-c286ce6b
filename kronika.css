@@ -548,17 +548,15 @@ footer{padding-bottom:var(--bottom)}
 footer .wrap{font-size:14px}
 .footline{display:flex;align-items:center}
 .credits{display:grid;grid-template-columns:max-content 1.15fr 1fr;gap:clamp(36px,4.6vw,86px);padding:48px 0 38px}
-.signature{display:flex;flex-direction:column;align-items:flex-start;gap:30px}
 .credits section{max-width:60ch;text-wrap:pretty}
 .credits section h2.stamp{margin-bottom:14px;color:var(--gold);line-height:1.55;font-size:11px}
 .credits section p+p{margin-top:11px}
 .testing .action{min-height:44px;margin-top:8px;font-size:14px}
 .testing .action svg{width:17px}
 .testing .action:hover svg{transform:translateY(2px)}
-.credits .brand{font-size:30px;flex-shrink:0}
+.credits .brand{font-size:30px;place-self:start}
 .credits .brand small{font-size:9px;letter-spacing:2px;margin-top:4px}
 .credits .stamp{letter-spacing:.15em;font-size:10px;margin-bottom:7px}
-.author{font:30px/1.1 var(--title);color:var(--paper)}
 .thanks a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#dcbb7b70}
 .thanks a:hover{color:var(--paper)}
 .thanks svg{width:13px;height:13px;margin-left:4px;vertical-align:-1px}
@@ -570,7 +568,7 @@ footer .wrap{font-size:14px}
 .footline svg{width:16px}
 @media(max-width:1000px){
  .credits{grid-template-columns:1fr 1fr;gap:28px 5vw;padding:32px 0 22px}
- .signature{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw}
+ .credits .brand{grid-column:1/-1}
 }
 @media(max-width:940px){
  .footline{flex-wrap:wrap;justify-content:space-between;gap:6px 20px}
@@ -583,7 +581,6 @@ footer .wrap{font-size:14px}
  .credits section h2.stamp{margin-bottom:9px}
 }
 @media(max-width:540px){
- .signature{grid-template-columns:1fr;gap:24px}
  .credits .brand{font-size:27px}
  .credits .brand img{width:25px;height:53px}
  .credits .stamp{margin-bottom:5px}
