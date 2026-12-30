@@ -63,7 +63,7 @@ function card(x,type){
  const label=x.animations?.length?x.animations.length:'Přehrát'
  const direct=type==='lokace'?'movie':type==='postavy'&&video?'clip'+(Math.max(0,x.animations.findIndex(a=>!a.original))):''
  const hasSound=sound.has(x.video)||x.animations?.some(a=>sound.has(a.src))
- return '<a class="card" href="'+url(type,x.id)+'"><div class="frame"><img loading="lazy" decoding="async" data-src="'+esc(x.thumb||x.after)+'?v=154b'+'" alt="">'+(video?'<i data-start="'+direct+'" title="Přehrát ukázku'+(hasSound?' se zvukem':'')+'">'+sym('Play')+label+'</i>':'')+'</div><div class="info"><h3>'+esc(x.title||x.name)+'</h3><span class="sub">'+esc(desc)+'</span></div></a>'
+ return '<a class="card" href="'+url(type,x.id)+'"><div class="frame"><img loading="lazy" decoding="async" data-src="'+esc(x.thumb||x.after)+'?v=154c'+'" alt="">'+(video?'<i data-start="'+direct+'" title="Přehrát ukázku'+(hasSound?' se zvukem':'')+'">'+sym('Play')+label+'</i>':'')+'</div><div class="info"><h3>'+esc(x.title||x.name)+'</h3><span class="sub">'+esc(desc)+'</span></div></a>'
 }
 function url(type,id){
  const p=new URLSearchParams()
@@ -164,7 +164,7 @@ function openDetail(i,keep=false,requested=''){
   stopPlayback()
   $('.track')?.remove()
   if(movie){
-    const src=view==='movie'?video:action[Number(view.slice(4))].src
+    const src=(view==='movie'?video:action[Number(view.slice(4))].src)+'?v=154c'
     stage.innerHTML='<video controls playsinline loop preload="metadata" aria-label="'+esc(x.name||x.title)+'" poster="'+esc(x.thumb||x.after)+'" src="'+esc(src)+'"></video>'
     const v=stage.firstElementChild
     v.volume=volume
