@@ -1,1 +1,1 @@
-window.VELIKOSTI = {"mac": {"installed": "11,77 GB", "download": "11,59 GB", "setup": "8,3 MB", "count": 14}, "win": {"installed": "11,39 GB", "download": "11,22 GB", "setup": "11,6 MB", "count": 14}};
+window.VELIKOSTI = {"mac": {"installed": "11,77 GB", "download": "11,59 GB", "setup": "8,3 MB", "count": 14}, "win": {"installed": "11,39 GB", "download": "11,22 GB", "setup": "11,8 MB", "count": 14}};

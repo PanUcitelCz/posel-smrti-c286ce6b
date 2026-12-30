@@ -6,7 +6,16 @@ Fanouškovský remaster hry od týmů Future Games a Unknown Identity. Procháze
 
 Každá lokace, postava, položka inventáře a ukázka má vlastní stránku s odkazem ke sdílení. Šipkami ← a → listujete ve vybraných záznamech. Přes odkaz zpět nebo klávesu Esc se vrátíte k výběru. V [Novinkách](https://panucitelcz.github.io/posel-smrti-c286ce6b/#novinky) najdete u každé změny obrázek ze hry nebo z příslušné ukázky.
 
-## Testovací vydání 15.3.11 RC1
+## Testovací vydání 15.3.12 RC1
+
+[Plynulejší úvod a popisky nad kurzorem](https://panucitelcz.github.io/posel-smrti-c286ce6b/#novinky?clanek=plynulejsi-uvod)
+
+- Ve Windows hra při spuštění požaduje exkluzivní režim celé obrazovky. Přímý test tohoto režimu na Windows zatím chybí.
+- Na Macu i ve Windows hra na podporovaných grafických kartách dopočítává mezisnímky úvodních filmů až do **60 FPS**. Délka filmu a rychlost zvuku zůstávají stejné. Pokud karta dopočet nepodporuje, film se přehraje bez něj.
+- Popisky se při průzkumu objevují nad kurzorem. Na snímku z [Williamovy pracovny](https://panucitelcz.github.io/posel-smrti-c286ce6b/#lokace?detail=I-10c9) to uvidíte u truhly.
+- Instalátor pro Windows předem zaškrtne vytvoření zástupce **Posel smrti 1 remaster** s ikonou Samuela na ploše i v nabídce Start. Na Macu už hra tuto ikonu má.
+
+### Začátek hry a aktualizace
 
 - **Nová hra → Hrát od začátku** spustí úvod a první kapitolu. Volba **Výběr kapitoly pro testování** umožní přímý start kterékoliv z šesti kapitol.
 - [Henry ve skleníku](https://panucitelcz.github.io/posel-smrti-c286ce6b/#lokace?detail=I-10a8&prehrat=movie) se při oslovení otáčí od květináče k Samuelovi. Po rozloučení se vrací ke stolu.
@@ -19,7 +28,7 @@ Při přechodu z verze 15.3.10 RC1 nebo starší je potřeba jednou stáhnout no
 | Systém | Instalátor | Herní data ke stažení | Hra po instalaci |
 |---|---:|---:|---:|
 | macOS | 8,3 MB | 11,59 GB | 11,77 GB |
-| Windows | 11,6 MB | 11,22 GB | 11,39 GB |
+| Windows | 11,8 MB | 11,22 GB | 11,39 GB |
 
 V detailu lokace zvolte **Plná kvalita** nebo **Celá obrazovka**. Každý z 389 záběrů má k dispozici plný snímek, 283 z nich má šířku 8 192 bodů. Pro zobrazení 1 : 1 stiskněte příslušné tlačítko a výřez posuňte myší nebo prstem. Šipka do kruhu přizpůsobí celý záběr oknu. Velké obrázky se stahují až na vyžádání.
 
@@ -36,7 +45,7 @@ Ve složce **Stažené soubory** spusťte `PoselSmrti-Setup-Windows-x64.exe` a v
 - **Jen pro mě** doporučujeme pro běžnou instalaci. Nepotřebujete oprávnění správce a další aktualizace můžete instalovat přímo z herního menu.
 - **Pro všechny uživatele** nainstaluje hru do složky `Program Files` po potvrzení správcem. Při aktualizaci stáhněte nový instalátor, v průvodci zvolte stejnou možnost a znovu potvrďte instalaci jako správce.
 
-V obou případech si můžete nechat vytvořit zástupce na ploše i v nabídce Start. Nový průvodce instaluje stejnou verzi hry **15.3.11 RC1**. Pokud ji už máte, kvůli průvodci ji nemusíte instalovat znovu.
+Při výběru složky můžete zrušit zaškrtnutí jedné nebo obou voleb pro zástupce. Po dokončení instalace spusťte **Posel smrti 1 remaster** z plochy nebo nabídky Start. Hru můžete otevřít také přímo souborem `PoselSmrti.exe` v cílové složce.
 
 ### První spuštění na Macu
 

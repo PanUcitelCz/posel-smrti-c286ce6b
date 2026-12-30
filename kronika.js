@@ -406,7 +406,7 @@ function newsImage(item, full=false){
 }
 function news(slug){
  if(slug===null){
-  main.innerHTML='<div class="wrap timeline">'+intro('Co je nového','Novinky z vývoje, opravy a ukázky ze hry pro macOS a Windows.','Verze 15.3.11 · RC1')+
+  main.innerHTML='<div class="wrap timeline">'+intro('Co je nového','Novinky z vývoje, opravy a ukázky ze hry pro macOS a Windows.','Verze 15.3.12 · RC1')+
    articles.map(a=>'<a class="entry" href="#novinky?clanek='+esc(a.slug)+'">'+
     '<div class="frame'+(a.image==='key.png'?' key':'')+'"><img loading="lazy" decoding="async" data-src="'+newsImage(a)+'" alt=""></div>'+
     '<div><div class="stamp">'+esc(a.section)+'</div><h2>'+esc(a.title)+'</h2><p>'+esc(a.lead)+'</p><span class="action">Číst článek '+sym('ArrowRight')+'</span></div></a>'
@@ -468,11 +468,11 @@ function installGuide(id,file,version){
     'Instalace hry Posel smrti',['Vítej v průvodci instalací','Doporučené volné místo na disku • 16 GB','Další  ›']],
   ['Vyberte umístění',`<p>Pro běžnou instalaci nechte <strong>Jen pro mě</strong> a předvyplněnou složku. Hra pak zvládne aktualizace přímo z menu. Jiný disk vyberete přes <strong>Procházet…</strong>.</p>
     <p>Pro instalaci do <strong>Program Files</strong> zvolte <strong>Pro všechny uživatele</strong>. Tato možnost vyžaduje oprávnění správce. Při dalším vydání použijte nový instalátor.</p>
-    <p>Zaškrtněte, kde chcete zástupce, a klikněte na <strong>Další</strong>.</p>`,
-    'Kam chceš hru nainstalovat?',['◉  Jen pro mě','○  Pro všechny uživatele','☑  Přidat hru do nabídky Start','Další  ›']],
+    <p>Obě volby pro zástupce <strong>Posel smrti 1 remaster</strong> s ikonou Samuela jsou předem zaškrtnuté. Pokud zástupce na ploše nebo v nabídce Start nechcete, zrušte příslušné zaškrtnutí. Klikněte na <strong>Další</strong>.</p>`,
+    'Kam chceš hru nainstalovat?',['◉  Jen pro mě','○  Pro všechny uživatele','☑  Vytvořit zástupce na ploše','☑  Přidat hru do nabídky Start','Další  ›']],
   ['Dokončete instalaci',`<p>Zkontrolujte cílovou složku a klikněte na <strong>Nainstalovat</strong>. Pokud jste zvolili instalaci pro všechny, potvrďte jen vlastní právě spuštěný instalátor.</p>
     <p>Počkejte, až průvodce stáhne všech 14 balíčků. Při přerušení vyberte při dalším spuštění stejnou volbu i složku. Po dokončení klikněte na <strong>Dokončit</strong>.</p>
-    <p>Hru spustíte přes zástupce nebo souborem <strong>PoselSmrti.exe</strong> v cílové složce.</p>`,
+    <p>Hru spustíte přes zástupce <strong>Posel smrti 1 remaster</strong> nebo souborem <strong>PoselSmrti.exe</strong> v cílové složce. Hra se hned otevře v exkluzivním režimu celé obrazovky.</p>`,
     'Instalace hry Posel smrti',['Instalace je dokončena','100 %','Dokončit']]
  ]
  download.setAttribute('aria-describedby',id+'-warning')
@@ -530,21 +530,22 @@ function installGuide(id,file,version){
  step(0,false)
 }
 async function downloads(){
- main.innerHTML='<div class="wrap">'+intro('Stáhnout hru','Kompletní hra se všemi šesti kapitolami a českým dabingem. Vyberte si instalátor pro svůj systém.','Testovací vydání · 15.3.11 RC1')+
+ main.innerHTML='<div class="wrap">'+intro('Stáhnout hru','Kompletní hra se všemi šesti kapitolami a českým dabingem. Vyberte si instalátor pro svůj systém.','Testovací vydání · 15.3.12 RC1')+
  '<div class="dl">'+platforms.map(platform).join('')+'</div><p id="progress" role="status">Ověřuji stav vydání…</p>'+
  `<div class="timeline">
    <div class="entry"><h2>Instalace</h2><div>
     <p>Na cílovém disku doporučujeme 16 GB volného místa včetně rezervy. Velikosti uvádíme v desetinných MB a GB. Na Macu rozbalte ZIP a otevřete aplikaci PoselSmrti-Setup.</p>
-    <p>Ve Windows spusťte soubor EXE a vyberte, kdo bude hru používat. V průvodci si můžete nechat vytvořit zástupce na ploše i v nabídce Start. Oba typy instalace obsahují stejnou verzi hry <strong>15.3.11 RC1</strong>. Pokud ji už máte, kvůli novému průvodci ji nemusíte instalovat znovu.</p>
+    <p>Ve Windows spusťte soubor EXE a vyberte, kdo bude hru používat. Průvodce ve výchozím nastavení vytvoří na ploše i v nabídce Start zástupce <strong>Posel smrti 1 remaster</strong> s ikonou Samuela. Obě volby můžete změnit při výběru složky.</p>
     <p>Instalátor zkontroluje volné místo a stáhne 14 balíčků pro váš systém včetně původních nahrávek. Po přerušení spusťte instalátor znovu se stejnou volbou a cílovou složkou.</p>
    </div></div>
    <div class="entry"><h2>Aktualizace</h2><div>
-    <p><strong>Přecházíte ze starší verze?</strong> Verzi 15.3.11 RC1 nainstalujte jednou ručně. Spusťte hru z nové složky. Pozice i nastavení zůstanou dostupné pod stejným uživatelským účtem.</p>
-    <p><strong>Na Macu a ve Windows při volbě „Jen pro mě“</strong> si můžete příští opravu nainstalovat přímo z hlavní nabídky, pokud je pro vaši verzi připravený balíček. Volbou <strong>Aktualizovat nyní</strong> stáhnete jen změněné soubory. Volbou <strong>Později</strong> odložíte nabídku do příštího spuštění. Hrát lze i bez připojení.</p>
+    <p><strong>Máte verzi 15.3.10 RC1 nebo starší?</strong> Stáhněte si aktuální instalátor a spusťte hru z nové složky. Pozice i nastavení zůstanou dostupné pod stejným uživatelským účtem.</p>
+    <p><strong>Na Macu a ve Windows při volbě „Jen pro mě“</strong> můžete od verze 15.3.11 RC1 instalovat opravy přímo z hlavní nabídky, pokud je pro vaši verzi připravený balíček. Volbou <strong>Aktualizovat nyní</strong> stáhnete jen změněné soubory. Volbou <strong>Později</strong> odložíte nabídku do příštího spuštění. Hrát lze i bez připojení.</p>
     <p>Při aktualizaci z menu hra ověří podpis a stažené soubory, zálohuje pozice i nastavení a sama se restartuje. Pokud nová verze nenaběhne do menu, obnoví předchozí verzi.</p>
-    <p><strong>Ve Windows při volbě „Pro všechny uživatele“</strong> si pro příští vydání stáhněte nový instalátor, vyberte stejnou možnost a potvrďte instalaci jako správce. Instalátor použijte také tehdy, když přímá aktualizace pro vaši verzi chybí.</p>
+    <p><strong>Ve Windows při volbě „Pro všechny uživatele“</strong> si stáhněte nový instalátor, vyberte stejnou možnost a potvrďte instalaci jako správce. Instalátor použijte také tehdy, když přímá aktualizace pro vaši verzi chybí.</p>
    </div></div>
    <div class="entry"><h2>Před spuštěním</h2><div>
+    <p>Ve Windows je jako výchozí nastavené spuštění v exkluzivním režimu celé obrazovky. O plynulejších úvodních filmech a popiscích nad kurzorem se dočtete v <a class="action" href="#novinky?clanek=plynulejsi-uvod">novinkách verze 15.3.12 RC1</a>.</p>
     <p>Při prvním spuštění může kontrola hry na Macu trvat déle než minutu. Vyčkejte, než se objeví hlavní nabídka.</p>
     <p>Instalátor i hra pro Mac mají místní podpis bez ověření společností Apple. Instalátor pro Windows nemá ověřený podpis vydavatele. Systém proto může spuštění zablokovat.</p>
     <p>Verze pro Windows byla vyzkoušena přes Wine. Ověření zvuku a grafických ovladačů na skutečném PC nás ještě čeká. Pro test všech kapitol je v instalaci program KontrolaKapitol.exe.</p>
