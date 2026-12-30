@@ -25,9 +25,15 @@ V detailu lokace zvolte **Plná kvalita** nebo **Celá obrazovka**. Každý z 38
 
 Přehrávač ukazuje rozlišení aktuálního videa. Tlačítkem **Plná kvalita** můžete přepínat mezi dvěma velikostmi souboru u 226 ukázek. Ostatní mají jediný dostupný aktuální záznam. Všechna videa mají zvuk. V 75 ukázkách uslyšíte i český dabing. U samostatných gest jsme vybrali odpovídající repliku postavy.
 
+### Instalace krok za krokem
+
+Po kliknutí na **Stáhnout** v [Kronice](https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout) se pod tlačítky otevře názorný návod. Můžete si ho projít i předem přes **Instalace krok za krokem**. Ukázky znázorňují, co najdete ve svém počítači. Nic v něm samy nemění.
+
+První krok slouží ke kontrole balíčku. Klikněte na **Vybrat soubor ke kontrole** a vyberte právě stažený ZIP nebo EXE. Prohlížeč porovná SHA-256 souboru s vydáním přímo na zařízení. Soubor ani výsledek se nikam neodesílá. Pokud se liší, nepokračujte. Ani shoda nenahrazuje ověření bezpečnosti programu.
+
 ### Instalace ve Windows
 
-Spusťte `PoselSmrti-Setup-Windows-x64.exe` a vyberte, kdo bude hru používat.
+Po ověření souboru spusťte `PoselSmrti-Setup-Windows-x64.exe` a vyberte, kdo bude hru používat.
 
 - **Jen pro mě** doporučujeme pro běžnou instalaci. Nepotřebujete oprávnění správce a další aktualizace můžete instalovat přímo z herního menu.
 - **Pro všechny uživatele** nainstaluje hru do složky `Program Files` po potvrzení správcem. Při aktualizaci stáhněte nový instalátor, v průvodci zvolte stejnou možnost a znovu potvrďte instalaci jako správce.
@@ -38,7 +44,7 @@ V obou případech si můžete nechat vytvořit zástupce na ploše i v nabídce
 
 **Instalace na vlastní riziko.** Apple neověřil instalátor ani hru. Mac může první spuštění zablokovat.
 
-**1. Ověřte stažený ZIP.** Než rozbalíte `PoselSmrti-Setup-macOS-arm64.zip`, porovnejte jeho kontrolní součet SHA-256 s údajem u [instalátoru pro Mac](https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout). Máte-li ZIP ve složce Stažené soubory, můžete v Terminálu použít tento příkaz.
+**1. Ověřte stažený ZIP.** Můžete použít kontrolu přímo v Kronice nebo následující ruční postup. Než rozbalíte `PoselSmrti-Setup-macOS-arm64.zip`, porovnejte jeho kontrolní součet SHA-256 s údajem u [instalátoru pro Mac](https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout). Máte-li ZIP ve složce Stažené soubory, můžete v Terminálu použít tento příkaz.
 
 ```sh
 shasum -a 256 ~/Downloads/PoselSmrti-Setup-macOS-arm64.zip
