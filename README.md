@@ -19,6 +19,6 @@ Na webu najdete zmenšené ukázky v rozlišení až 2 880 × 1 800 bodů. Všec
 
 ## Tvůrci a poděkování
 
-Hlavním tvůrcem fanouškovského remasteru je Petr Breit. Děkujeme vývojářům ze studia Future Games za původního Posla smrti.
+Hlavním tvůrcem fanouškovského remasteru je Mgr. Petr Breit. Děkujeme vývojářům ze studia Future Games za původního Posla smrti.
 
 Písmo EB Garamond a ikony Lucide používáme podle [licence písma](catalog/EB-Garamond-LICENSE.txt) a [licence ikon](catalog/Lucide-LICENSE.txt). Práva k původní hře náleží příslušným držitelům. Jde o nezávislý projekt.

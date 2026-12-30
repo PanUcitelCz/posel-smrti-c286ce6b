@@ -283,7 +283,7 @@ function news(){
  [scene('VI-11dd').thumb,'Světlo v podzemí','Kolem oltáře září rudé symboly. Pod okrajem jámy se pohybuje odlesk ohně. Ve vypuštěném bazénu ustal proud vody.','lokace?kap=6','Prozkoumat podzemí'],
  [scene('III-111a').thumb,'Živější prostředí','V laboratoři jsou bubliny pod hladinou a po výbuchu odkapává kapalina. V Ashbury se mění světlo v mlze a dešti.','animace','Přehrát ukázky'],
  [characters[0].thumb,'Postavy a jejich pohyb','V detailu postav najdete herní modely i portréty z rozhovorů. Pusťte si Samuelův klus, Louisovu práci se sekačkou nebo Richardův pokus v laboratoři.','postavy?detail=samuel','Samuel Gordon'],
- ['key.png','Inventář','Obnovené ikony si můžete prohlédnout vedle původních. Zelený klíč duší je také znakem Kroniky.','predmety','Otevřít inventář']
+ ['key.png','Inventář','Obnovené ikony si můžete prohlédnout vedle původních. Znakem Kroniky je klíč duší. Při každém kliknutí se barva jeho kamene v záhlaví změní.','predmety','Otevřít inventář']
  ]
  main.innerHTML='<div class="wrap timeline">'+intro('Co je nového','Výběr změn v testovacím vydání pro macOS a Windows.','Verze 15.3.9 · RC1')+
  entries.map(([image,heading,txt,dest,label])=>
@@ -321,6 +321,15 @@ async function downloads(){
  }catch{p.innerHTML='Stav vydání se nepodařilo načíst. <a class="action" href="https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout">Otevřít stránku instalátorů online</a>'}
 }
 const header=$('header'),menu=$('#menu'),nav=$('#nav')
+const stones=['green','gold','blue','white','red']
+let stone=0
+document.addEventListener('click',event=>{
+ // Popisek vyhledávání předá kliknutí poli. Počítáme jen událost na poli.
+ const label=event.target.closest('label')
+ if(label?.control&&event.target!==label.control)return
+ stone=(stone+1)%stones.length
+ header.dataset.stone=stones[stone]
+},{capture:true,passive:true})
 const menuIcons={uvod:'BookOpen',lokace:'Map',postavy:'UserRound',predmety:'KeyRound',rozhovory:'MessagesSquare',animace:'Clapperboard',novinky:'ScrollText'}
 $('.nav-links').innerHTML=Object.entries(sections).map(([id,label])=>
  '<a href="#'+id+'">'+sym(menuIcons[id])+label+sym('ChevronRight')+'</a>').join('')

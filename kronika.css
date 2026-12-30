@@ -20,6 +20,14 @@ main:focus{outline:none}.skip{position:fixed;left:8px;top:-150px;background:#111
 .bar{height:83px;justify-content:space-between;gap:24px}
 .brand{font-size:32px;gap:13px;letter-spacing:-.4px}
 .brand img{object-fit:contain;filter:drop-shadow(0 1px 5px #b1ca7e23)}
+/* Kámen klíče duší. Barevná vrstva zachová odlesky původní ikony. */
+.soul-key{position:relative;display:block;flex:none;isolation:isolate}
+header .brand .soul-key img{width:auto}
+.soul-key::after{content:"";position:absolute;pointer-events:none;left:38.5%;top:13.6%;width:23%;height:11%;border-radius:50%;mix-blend-mode:color;background-color:var(--stone,transparent);transition:background-color .22s ease}
+header[data-stone="gold"]{--stone:#ffc018}
+header[data-stone="blue"]{--stone:#2173ff}
+header[data-stone="white"]{--stone:#fff}
+header[data-stone="red"]{--stone:#fa1439}
 .brand small{display:block;font:10px/1.1 var(--body);color:var(--gold);letter-spacing:3.1px;text-transform:uppercase;padding-left:1px}
 nav{height:100%;gap:clamp(18px,2.4vw,48px)}
 .nav-links a{height:100%;display:flex;align-items:center;position:relative;color:#c3c4bf;font-size:15px}
