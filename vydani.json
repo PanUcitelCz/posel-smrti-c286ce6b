@@ -1,1 +1,7 @@
-{"ready":false}
+{
+ "ready": true,
+ "sha256": {
+  "PoselSmrti-Setup-Windows-x64.exe": "fe9ec8e34e38a2cb30abf2c4edde900fe62943f288e9b6b4d392e46baad92a9d",
+  "PoselSmrti-Setup-macOS-arm64.zip": "4c693d03815dc3954673d3274572c828d3b424767b755eb2d9129c10dc7f2c78"
+ }
+}
