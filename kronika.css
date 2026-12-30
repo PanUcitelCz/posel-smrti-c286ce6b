@@ -165,3 +165,46 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+
+/* Přechody a náhledy */
+img[data-src]{opacity:0}
+img[data-src].loaded,img[data-src].broken{opacity:1}
+.frame img[data-src],.tile img[data-src]{transition:opacity .32s ease,filter .35s,transform .52s}
+.frame.loading:has(img:not(.loaded,.broken)):before,.stage[aria-busy]:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(108deg,transparent 35%,#d6b37413,transparent 65%) center/250% 100%;animation:odlesk 1.65s linear infinite}
+.stage[aria-busy]:after{height:2px;background-color:#c49a4544;background-image:linear-gradient(100deg,transparent 40%,#ebca81,transparent 60%)}
+@keyframes odlesk{from{background-position:125% 0}to{background-position:-25% 0}}
+.btn,.action svg,.tool,.pill,.card,.tile,.frame i,.system svg{transition:color .2s,transform .24s ease,border-color .2s,box-shadow .3s,background-color .2s}
+.frame i{font-style:normal}
+.card:hover i,.frame i:hover{border-color:var(--gold);background:#201a10}
+.card:has(i:hover) i{background:var(--gold);color:var(--base)}
+.action:hover svg{transform:translateX(4px)}
+.btn:enabled:active,a.btn:active,.card:active,.pill:active{transform:scale(.986)}
+@media(hover:hover){
+ .btn:not(:disabled):hover,.tile:hover,.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0005}
+ .dl article:hover .system svg{transform:translateY(-2px);color:var(--paper)}
+ .tool:hover:not(:disabled),.pill:hover{transform:translateY(-1px)}
+}
+.frame>img[src*="/actors/"]{object-position:center 25%}
+.track{font-size:13px;color:var(--gold);display:inline-flex;align-items:center;gap:8px}
+.track:before{content:"";background:currentColor;width:5px;height:5px;transform:rotate(45deg)}
+.dl article{min-width:0;background:linear-gradient(145deg,#191e20,#0e1214 85%);transition:border-color .2s}
+.dl article:hover,.dl article:focus-within{border-color:#d6b67d88}
+.dl .system{display:flex;align-items:center;gap:15px}
+.dl .system svg{height:35px;width:35px;fill:currentColor;stroke:none;color:var(--gold)}
+.dl dl{margin:0 0 25px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.dl dl div{display:flex;gap:10px;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 0}
+.dl dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--paper)}
+.dl button:disabled{opacity:.68}
+#progress{margin-top:20px}
+@media(max-width:600px){
+ .controls .choices{display:flex;flex-wrap:wrap}
+ .controls .choices button{padding-inline:9px;min-height:40px}
+ .dl .btn{font-size:14px;padding-inline:14px}
+ .dl dl{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+ .card:hover,.btn:hover,.tile:hover,.action:hover svg,.card:hover .frame img,.tile:hover img{transform:none!important}
+}
+
+.start-video{position:absolute;top:50%;left:50%;translate:-50% -50%;box-shadow:0 6px 24px #000b}
