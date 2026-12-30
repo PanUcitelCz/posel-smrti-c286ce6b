@@ -641,3 +641,29 @@ html.expanded .controls{padding-bottom:calc(10px + var(--bottom));padding-inline
  html.expanded #quality{font-size:12px}
  html.expanded #quality svg{display:none}
 }
+
+/* Novinky a samostatné články */
+.entry .stamp{margin-bottom:8px;letter-spacing:.15em}
+.journal{max-width:970px;padding-top:19px}
+.journal .crumb{position:relative;min-height:55px;flex-wrap:wrap}
+.journal #copy{position:relative;bottom:auto;margin-left:auto}
+.journal #copy span{bottom:auto;top:100%;padding:5px 10px}
+.journal .reading{max-width:700px;margin:clamp(28px,4vw,48px) auto 0}
+.journal h1{font-size:clamp(40px,5vw,68px);text-wrap:balance}
+.journal .lead{font:400 clamp(23px,2.1vw,29px)/1.32 var(--title);color:#e0d9c9;margin-top:18px;text-wrap:pretty}
+.journal-photo{margin-top:clamp(25px,3vw,38px);background:#101516;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.journal-photo img{width:100%;aspect-ratio:2.08;object-fit:cover;object-position:50% 43%}
+.journal-photo.portrait{background:radial-gradient(ellipse at center,#20342b,#0d1314 78%)}
+.journal-photo.portrait img{object-fit:contain;padding:2%}
+.journal h2{font-size:clamp(28px,3vw,37px);margin:32px 0 10px;text-wrap:balance}
+.journal p{font-size:clamp(16px,1.3vw,18px);line-height:1.75;text-wrap:pretty}
+.journal .row{margin-top:20px;gap:6px 26px}
+.journal .action{min-height:44px}
+.journal-end{margin-top:32px;padding:26px 0 12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.journal-end .btn{max-width:100%;white-space:normal;text-align:center;padding:11px 16px}
+@media(max-width:700px){
+ .journal{padding-top:10px}
+ .journal-photo img{aspect-ratio:1.45}
+ .journal-end{flex-direction:column}
+ .journal-end .btn{width:100%}
+}

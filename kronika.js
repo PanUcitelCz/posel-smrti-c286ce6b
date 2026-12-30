@@ -319,32 +319,10 @@ function openDetail(i,keep=false,requested=''){
  }
  document.title=(x.title||x.name)+' · '+title[page]+' · Posel smrti'
  main.innerHTML='<article id="detail" class="wrap" aria-labelledby="heading">'+
- '<div class="crumb"><a id="back" class="action" href="'+esc(source)+'">'+sym('ArrowLeft')+esc(title[parent]||title[page])+'</a><div class="steps" role="group" aria-label="Procházení galerie">'+navStep('previous',-1,'Předchozí','←','ChevronLeft')+'<span role="status">'+(i+1)+' / '+visible.length+'</span>'+navStep('next',1,'Další','→','ChevronRight')+'</div></div>'+
+ '<div class="crumb"><a id="back" class="action" href="'+esc(source)+'">'+sym('ArrowLeft')+esc(source.startsWith('#novinky?clanek=')?'Zpět na článek':title[parent]||title[page])+'</a><div class="steps" role="group" aria-label="Procházení galerie">'+navStep('previous',-1,'Předchozí','←','ChevronLeft')+'<span role="status">'+(i+1)+' / '+visible.length+'</span>'+navStep('next',1,'Další','→','ChevronRight')+'</div></div>'+
  '<div class="detail-title"><div class="stamp">'+(meta?title[page]:esc((showCh(x)?'Kapitola '+showCh(x)+' · ':'')+sub))+'</div><h1 id="heading">'+name+'</h1>'+tool('copy','Kopírovat odkaz','Link2')+'</div>'+
  '<div class="'+(meta?'bio':'wide')+'"><div class="gallery"><div class="stage '+(item?'item':actor?'actor':'')+'"></div><div class="controls">'+(page==='animace'?more:'<div class="choices">'+pairs.map(([k,t])=>choice('view',k,t,view)).join('')+'</div>')+viewerToolbar()+'</div></div>'+meta+'</div>'+videos+'</article>'
- $('#copy').onclick=async e=>{
-   const button=e.currentTarget
-   const dest=location.href
-   try{
-     await navigator.clipboard.writeText(dest)
-     button.innerHTML=sym('Check')+'<span role="status">Zkopírováno</span>'
-     setTimeout(()=>{button.innerHTML=sym('Link2')},1800)
-   }catch{
-     let input=button.nextElementSibling
-     if(!input){
-       input=document.createElement('input')
-       input.readOnly=true
-       input.setAttribute('aria-label','Odkaz ke zkopírování')
-       button.after(input)
-       input.onblur=()=>input.remove()
-     }
-     input.value=dest
-     input.select()
-   }
- }
- $('#back').onclick=e=>{
-   if(history.state?.from&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();history.back()}
- }
+ setupDetailNavigation()
  viewer=setupViewer(x,actor||item)
  $('#previous').onclick=()=>step(-1)
  $('#next').onclick=()=>step(1)
@@ -396,32 +374,66 @@ function step(d){
 }
 window.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&expanded()){e.preventDefault();closeExpanded();return}
- if(selected<0||menuOpen()||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input, video, select, textarea'))return
- if(e.key==='Escape'){e.preventDefault();$('#back').click()}
+ if(menuOpen()||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input, video, select, textarea'))return
+ if(e.key==='Escape'&&$('#back')){e.preventDefault();$('#back').click();return}
+ if(selected<0)return
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
 })
-function news(){
- const entries=[
- ['key.png','Aktualizace přímo ve hře','Když vyjde oprava, v hlavní nabídce uvidíte přehled změn. Zvolte Aktualizovat nyní, nebo si nabídku nechte na příští spuštění. Před instalací si hra zálohuje pozice i nastavení.','stahnout','Jak aktualizovat'],
- ['media/scenes/I-10a8-hra-s.webp?v=15310a','Henry ve skleníku','U levého stolu Henry pracuje s hlínou v květináči. Když ho Samuel osloví, Henry se narovná, otočí se k němu a odpoví. Po rozloučení se vrátí k práci.','lokace?detail=I-10a8&prehrat=movie','Pustit ukázku'],
- [scene('I-10a1').thumb,'Celý příběh od začátku','V nabídce Nová hra zvolte Hrát od začátku. Po úvodním filmu vás čeká první kapitola. Kdo chce vyzkoušet konkrétní část hry, najde všech šest kapitol pod volbou Výběr kapitoly pro testování.','stahnout','Stáhnout hru'],
- [scene('I-10ad').thumb,'Menší instalace','Všech šest kapitol včetně českého dabingu zabere po instalaci 11,77 GB na Macu a 11,39 GB ve Windows. Nová komprese zachovává rozměry pozadí včetně 8K lokací. V tmavých pasážích filmů může při zvětšení mírně ubýt zrno.','stahnout','Vybrat instalátor'],
- ['novinky/hrobka.webp','Víko kamenné hrobky','Samuel nejdřív vystoupá na boční schod. Odtud se oběma rukama opře do víka a odsune ho.','postavy?detail=samuel&prehrat=clip8','Pustit ukázku'],
- ['novinky/kuchyne.webp','Bates v kuchyni','Při krájení stojí Bates čelem k pracovní desce. K Samuelovi se otáčí, když ho oslovíte.','postavy?detail=bates&prehrat=clip4','Pustit ukázku'],
- ['novinky/rozhovor.webp','Hlasy z Black Mirror','V 75 ukázkách uslyšíte i české hlasy. Samostatná gesta postav jsme doprovodili vybranými replikami z jejich rozhovorů.','postavy?detail=bates','Vybrat ukázku'],
- ['novinky/brana.webp','Návrat k bráně','Mark při rozhovoru plynule spouští ruku a dál drží cigaretu. Záznamy od brány, ze zámeckého schodiště i z hlavní síně zachycují současný pohyb postav v 60 snímcích za sekundu.','animace?detail=s-I-10a3','Pustit ukázku'],
- ['novinky/zahrada.webp','Chůze po panství','Sledujte Samuelův krok v exteriéru a porovnejte ho s klusem na dvojklik.','postavy?detail=samuel&prehrat=clip1','Pustit chůzi'],
- ['novinky/knihovna.webp','Načítání pozic','Na Macu má hra po otevření uložené pozice delší čas na ověření dat. Při zkoušce s desetisekundovou prodlevou se pozice načetla na první pokus.','stahnout','Testovací vydání'],
- [scene('IV-1222').thumb,'Oprava v Ashbury','Po zkratu u lékaře zůstane Samuel při návratu do chodby viditelný. Může získat klíče a odemknout Jamesovu celu.','lokace?kap=4','Prohlédnout IV. kapitolu'],
- [scene('VI-11dd').thumb,'Světlo v podzemí','Kolem oltáře září rudé symboly. Pod okrajem jámy se pohybuje odlesk ohně. Ve vypuštěném bazénu ustal proud vody.','lokace?kap=6','Prozkoumat podzemí'],
- [scene('III-111a').thumb,'Živější prostředí','V laboratoři jsou bubliny pod hladinou a po výbuchu odkapává kapalina. V Ashbury se mění světlo v mlze a dešti.','animace','Přehrát ukázky'],
- [characters[0].thumb,'Postavy a jejich pohyb','V detailu postav najdete herní modely i portréty z rozhovorů. Pusťte si Samuelův klus, Louisovu práci se sekačkou nebo Richardův pokus v laboratoři.','postavy?detail=samuel','Samuel Gordon'],
- ['key.png','Inventář','Obnovené ikony si můžete prohlédnout vedle původních. Znakem Kroniky je klíč duší. Při každém kliknutí se barva jeho kamene v záhlaví změní.','predmety','Otevřít inventář']
- ]
- main.innerHTML='<div class="wrap timeline">'+intro('Co je nového','Výběr změn v testovacím vydání pro macOS a Windows.','Verze 15.3.11 · RC1')+
- entries.map(([image,heading,txt,dest,label])=>
-  '<a class="entry" href="#'+dest+'"><div class="frame'+(image==='key.png'?' key':'')+'"><img loading="lazy" decoding="async" data-src="'+esc(image||scene(covers[0]).thumb)+'" alt="">'+(dest.includes('prehrat=')||dest.includes('animace?')?'<i>'+sym('Play')+'</i>':'')+'</div><div><h2>'+esc(heading)+'</h2><p>'+esc(txt)+'</p><span class="action">'+esc(label)+sym('ArrowRight')+'</span></div></a>'
- ).join('')+'</div>'
+function setupDetailNavigation(){
+ $('#copy').onclick=async e=>{
+   const button=e.currentTarget
+   const dest=location.href
+   try{
+     await navigator.clipboard.writeText(dest)
+     button.innerHTML=sym('Check')+'<span role="status">Zkopírováno</span>'
+     setTimeout(()=>{button.innerHTML=sym('Link2')},1800)
+   }catch{
+     let input=button.nextElementSibling
+     if(!input){
+       input=document.createElement('input')
+       input.readOnly=true
+       input.setAttribute('aria-label','Odkaz ke zkopírování')
+       button.after(input)
+       input.onblur=()=>input.remove()
+     }
+     input.value=dest
+     input.select()
+   }
+ }
+ for(const back of $$('#back, .journal-end a[href="#novinky"]'))back.onclick=e=>{
+   if(history.state?.from===back.hash&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();history.back()}
+ }
+}
+function newsImage(item, full=false){
+ const subject=item.scene?scene(item.scene):item.actor?characters.find(c=>c.id===item.actor):null
+ const src=item.image||(full?(subject.game||subject.after):subject.thumb)
+ return esc(src+(item.revision?'?v='+item.revision:''))
+}
+function news(slug){
+ if(slug===null){
+  main.innerHTML='<div class="wrap timeline">'+intro('Co je nového','Novinky z vývoje, opravy a ukázky ze hry pro macOS a Windows.','Verze 15.3.11 · RC1')+
+   articles.map(a=>'<a class="entry" href="#novinky?clanek='+esc(a.slug)+'">'+
+    '<div class="frame'+(a.image==='key.png'?' key':'')+'"><img loading="lazy" decoding="async" data-src="'+newsImage(a)+'" alt=""></div>'+
+    '<div><div class="stamp">'+esc(a.section)+'</div><h2>'+esc(a.title)+'</h2><p>'+esc(a.lead)+'</p><span class="action">Číst článek '+sym('ArrowRight')+'</span></div></a>'
+   ).join('')+'</div>'
+  return
+ }
+ const a=articles.find(item=>item.slug===slug)
+ if(!a){
+  document.title='Článek se nenašel · Posel smrti'
+  main.innerHTML='<div class="wrap timeline">'+intro('Článek se nenašel','Zkuste si vybrat jinou novinku z přehledu.')+link('novinky','Všechny novinky','ArrowLeft')+'</div>'
+  return
+ }
+ document.title=a.title+' · Novinky · Posel smrti'
+ main.innerHTML='<article class="wrap journal" aria-labelledby="heading">'+
+  '<div class="crumb"><a id="back" class="action" href="#novinky">'+sym('ArrowLeft')+' Všechny novinky</a>'+tool('copy','Kopírovat odkaz','Link2')+'</div>'+
+  '<div class="reading"><div class="kicker">'+esc(a.section)+'</div><h1 id="heading">'+esc(a.title)+'</h1><p class="lead">'+esc(a.lead)+'</p></div>'+
+  '<div class="journal-photo'+(a.image==='key.png'||a.actor?' portrait':'')+'"><img src="'+newsImage(a,true)+'" alt="'+esc(a.alt)+'" decoding="async"></div>'+
+  '<div class="reading">'+a.body.map(([heading,paragraph])=>'<h2>'+esc(heading)+'</h2><p>'+esc(paragraph)+'</p>').join('')+
+  (a.links?'<div class="row">'+a.links.map(([url,label,icon])=>link(esc(url),esc(label),icon)).join('')+'</div>':'')+
+  '<div class="journal-end"><a class="btn fill" href="#stahnout"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg> Stáhnout nejnovější verzi</a>'+
+  '<a class="action" href="#novinky">'+sym('ArrowLeft')+' Všechny novinky</a></div></div></article>'
+ setupDetailNavigation()
 }
 const platforms=[
  ['mac','macOS','Apple Silicon · macOS 13 a novější','<path d="M17.08 12.77c-.03-2.85 2.33-4.24 2.43-4.31-1.33-1.95-3.41-2.21-4.15-2.24-1.77-.18-3.45 1.04-4.35 1.04-.89 0-2.25-1.02-3.7-.99-1.91.03-3.68 1.11-4.66 2.82-1.99 3.46-.51 8.58 1.43 11.39.95 1.37 2.07 2.91 3.56 2.85 1.43-.06 1.96-.92 3.7-.92 1.72 0 2.22.92 3.73.89 1.54-.03 2.52-1.4 3.46-2.77a12.3 12.3 0 0 0 1.57-3.2c-.04-.01-2.99-1.15-3.02-4.56ZM15.69.72c.16 1.35-.41 2.8-1.22 3.78-.84 1.01-2.23 1.79-3.55 1.69-.18-1.34.49-2.81 1.25-3.7C13.03 1.49 14.5.78 15.69.72Z" transform="translate(1 0)"/>'],
@@ -571,7 +583,7 @@ main.addEventListener('click',e=>{
  const anchor=e.target.closest('a[href^="#"]')
  if(!anchor||anchor.id==='back'||e.defaultPrevented||e.button||e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return
  const addr=anchor.hash
- if(!addr.includes('detail='))return
+ if(!addr.includes('detail=')&&!addr.startsWith('#novinky?clanek=')&&!location.hash.startsWith('#novinky?clanek='))return
  e.preventDefault()
  const start=e.target.closest('[data-start]')?.dataset.start
  const from=location.hash||'#uvod'
@@ -600,7 +612,7 @@ function route(){
    if(index>=0)openDetail(index,false,p.get('prehrat')||'')
    else main.innerHTML='<div class="wrap">'+intro('Náhled se nenašel','V tomto výběru není požadovaný záznam.')+link(page,'Zobrazit vše')+'</div>'
  }else{
-   if(page==='uvod')home();else if(page==='novinky')news();else if(page==='stahnout')downloads();else library()
+   if(page==='uvod')home();else if(page==='novinky')news(p.get('clanek'));else if(page==='stahnout')downloads();else library()
    reveal(main.firstElementChild||main)
  }
  watchImages()
@@ -608,7 +620,7 @@ function route(){
  window.scrollTo(0,state?.scroll||0)
  const previous=state?.focus&&$$('main a').find(a=>a.hash===state.focus)
  if(previous)previous.focus({preventScroll:true})
- else if(selected>=0)main.focus({preventScroll:true})
+ else if(selected>=0||page==='novinky'&&p.has('clanek'))main.focus({preventScroll:true})
 }
 window.addEventListener('hashchange',route)
 route()
