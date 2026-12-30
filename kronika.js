@@ -18,7 +18,7 @@ const tool=(id,txt,icon,dis=false)=>'<button class="tool" id="'+id+'" aria-label
 const choice=(attr,k,t,active,cl='')=>'<button class="'+cl+'" data-'+attr+'="'+k+'" aria-pressed="'+(k===active)+'">'+t+'</button>'
 const rowHead=(heading,url,label)=>'<div class="section-head"><h2>'+heading+'</h2><i class="line"></i>'+link(url,label)+'</div>'
 const inChapter=(x,ch)=>!ch || (x.chapters||[x.chapter]).includes(ch)
-const preview=(x,c,fn)=>({id:c+'-'+x.id,chapters:x.chapters,chapter:x.chapter,title:x.title||x.name,category:x.category||x.kind,thumb:x.thumb,video:fn.src,label:fn.name,original:fn.original,parent:x,actor:!!x.name})
+const preview=(x,c,fn)=>({id:c+'-'+x.id,chapters:fn.chapter?[fn.chapter]:x.chapters,chapter:fn.chapter||x.chapter,title:x.title||x.name,category:x.category||x.kind,thumb:x.thumb,video:fn.src,label:fn.name,original:fn.original,parent:x,actor:!!x.name})
 const clips=[...scenes.filter(s=>s.video).map(s=>preview(s,'s',{src:s.video,name:s.category})),...characters.flatMap(c=>c.animations.map((a,i)=>preview(c,'a'+i,a)))]
 const lists={lokace:scenes,postavy:characters,predmety:items,rozhovory:talks,animace:clips}
 let back=null, page='uvod', ch=0, query='', category='', visible=[], selected=-1, view='', zoom=1, lastPage='',lastFocus=null
@@ -29,7 +29,7 @@ function card(x,type){
  if(type==='animace'&&x.actor)desc=(x.original?'Originál · ':'Remaster · ')+desc
  if(type==='lokace'||type==='animace'&&!x.actor)desc=showCh(x)+' · '+desc
  const label=x.animations?.length?x.animations.length:'Přehrát'
- return '<a class="card" href="'+url(type,x.id)+'"><div class="frame"><img loading="lazy" decoding="async" src="'+esc(x.thumb||x.after)+'" alt="">'+(video?'<i>'+sym('Play')+label+'</i>':'')+'</div><div class="info"><h3>'+esc(x.title||x.name)+'</h3><span class="sub">'+esc(desc)+'</span></div></a>'
+ return '<a class="card" href="'+url(type,x.id)+'"><div class="frame"><img loading="lazy" decoding="async" src="'+esc(x.thumb||x.after)+'" alt="">'+(video?'<i title="Přehrát ukázku">'+sym('Play')+label+'</i>':'')+'</div><div class="info"><h3>'+esc(x.title||x.name)+'</h3><span class="sub">'+esc(desc)+'</span></div></a>'
 }
 function url(type,id){
  const p=new URLSearchParams()
@@ -57,7 +57,7 @@ function library(){
  postavy:'Prohlédněte si herní modely, portréty v rozhovorech a ukázky pohybu. U vedlejších rolí najdete i obrazy a filmové záběry.',
  predmety:'Prozkoumejte původní ikony a jejich současnou podobu v inventáři. Podrobnosti mohou prozradit řešení hádanek.',
  rozhovory:'Rejstřík '+talks.length+' rozhovorů a '+count(talks.reduce((n,x)=>n+x.count,0))+' replik. Hledejte podle místa, postavy nebo názvu rozhovoru. Délka vychází z nahrávek replik.',
- animace:'Přehrajte si ukázky z prostředí a pohyb postav. Záznamy z původní hry mají vlastní označení.'
+ animace:'Přehrajte si ukázky z prostředí a pohyb postav. Záznamy z původní hry mají vlastní označení. Ukázky jsou bez zvuku.'
  }
  const labels={lokace:'Všechny oblasti',postavy:'Všechny typy',predmety:'Všechny kategorie',rozhovory:'Všechny postavy',animace:'Všechny ukázky'}
  const cats=[...new Set(lists[page].map(group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'cs'))
@@ -154,10 +154,11 @@ window.addEventListener('keydown',e=>{
 })
 function news(){
  const entries=[
+ ['Načítání pozic','Na Macu má hra po otevření uložené pozice delší čas na ověření dat. Při zkoušce s desetisekundovou prodlevou se pozice načetla na první pokus.','stahnout','Testovací vydání'],
  ['Oprava v Ashbury','Po zkratu u lékaře zůstane Samuel při návratu do chodby viditelný. Může získat klíče a odemknout Jamesovu celu.','lokace?kap=4','Prohlédnout IV. kapitolu'],
  ['Světlo v podzemí','Kolem oltáře září rudé symboly. Pod okrajem jámy se pohybuje odlesk ohně. Ve vypuštěném bazénu ustal proud vody.','lokace?kap=6','Prozkoumat podzemí'],
  ['Živější prostředí','V laboratoři jsou bubliny pod hladinou a po výbuchu odkapává kapalina. V Ashbury se mění světlo v mlze a dešti.','animace','Přehrát ukázky'],
- ['Postavy a jejich pohyb','V detailu postav najdete herní modely i portréty z rozhovorů. U Samuela můžete porovnat chůzi a klus, u dalších postav jejich gesta při práci.','postavy?detail=samuel','Samuel Gordon'],
+ ['Postavy a jejich pohyb','V detailu postav najdete herní modely i portréty z rozhovorů. Pusťte si Samuelův klus, Louisovu práci se sekačkou nebo Richardův pokus v laboratoři.','postavy?detail=samuel','Samuel Gordon'],
  ['Inventář','Obnovené ikony si můžete prohlédnout vedle původních. Zelený klíč duší je také znakem Kroniky.','predmety','Otevřít inventář']
  ]
  main.innerHTML='<div class="wrap"><div class="timeline">'+intro('Co je nového','Výběr změn v testovacím vydání pro macOS a Windows.','Verze 15.3.9 · RC1')+entries.map(([a,b,c,d])=>'<div class="entry"><h2>'+a+'</h2><div><p>'+b+'</p><br>'+link(c,d)+'</div></div>').join('')+'</div></div>'
@@ -179,7 +180,7 @@ async function downloads(){
    $('#'+id).innerHTML='<a class="btn fill" href="https://github.com/PanUcitelCz/posel-smrti-c286ce6b/releases/download/v15.3.9-rc1/'+file+'">'+sym('ArrowDown')+'Stáhnout pro '+(id==='mac'?'Mac · ZIP':'Windows · EXE')+'</a><code>SHA-256 · '+hash+'</code>'
   }
   p.textContent=''
- }catch{p.textContent='Stav vydání se nepodařilo načíst. Otevřete tuto stránku znovu s připojením k internetu.'}
+ }catch{p.innerHTML='Stav vydání se nepodařilo načíst. <a class="action" href="https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout">Otevřít stránku instalátorů online</a>'}
 }
 function toggleMenu(open){
  $('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',String(open));$('#menu').innerHTML=sym(open?'X':'Menu')
