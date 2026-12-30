@@ -65,8 +65,8 @@ V tomto případě Apple nemohl aplikaci ověřit. **Pokud Mac zjistí malware, 
 
 **4. Spusťte hru.** Zvolte **Ukázat ve Finderu** a dvakrát klikněte na nainstalovanou hru. Výjimka platí jen pro instalátor. Pokud Mac při prvním spuštění neověří ani samotnou hru, zkontrolujte její název a původ a rozhodněte o ní zvlášť.
 
-## Poděkování
+## Tvůrci a poděkování
 
-Děkuji týmům Future Games a Unknown Identity za původního Posla smrti. Vážím si práce studia Experience na novém dílu [Posel smrti: Pouto krve](https://poselsmrti.cz/).
+Hlavním tvůrcem fanouškovského remasteru je Mgr. Petr Breit. Děkuji týmům Future Games a Unknown Identity za původního Posla smrti. Vážím si práce studia Experience na novém dílu [Posel smrti: Pouto krve](https://poselsmrti.cz/).
 
 Písmo EB Garamond a ikony Lucide používáme podle [licence písma](catalog/EB-Garamond-LICENSE.txt) a [licence ikon](catalog/Lucide-LICENSE.txt). Práva k původní hře náleží příslušným držitelům. Jde o nezávislý projekt.
