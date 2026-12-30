@@ -77,7 +77,7 @@ function intro(heading,txt,k='Kronika remasteru'){
 }
 function home(){
  const hero=scene('IV-1227')
- main.innerHTML='<div class="hero"><img class="hero-bg" fetchpriority="high" src="'+hero.after+'" alt="Maják v měsíčním světle"><div class="wrap"><div class="story"><div class="kicker">Fanouškovský remaster</div><h1>Posel smrti</h1><p>Vraťte se na panství Black Mirror. Porovnejte původní hru s remasterem ve všech šesti kapitolách.</p><div class="row"><a class="btn fill" href="#lokace">'+sym('Columns2')+' Porovnat lokace</a><a class="btn" href="#animace?detail=s-IV-1227">'+sym('Play')+' Pustit ukázku</a></div></div><div class="corner"><span>IV &nbsp; / &nbsp; Maják</span><div class="choices">'+choice('hero','before','Originál','after')+choice('hero','after','Remaster','after')+'</div></div><button class="jump-chapters" type="button" data-jump="kapitoly">'+sym('ChevronDown')+' Přejít na kapitoly</button></div></div>'+
+ main.innerHTML='<div class="hero"><img class="hero-bg" fetchpriority="high" src="'+hero.after+'" alt="Maják v měsíčním světle"><div class="wrap"><div class="story"><div class="kicker">Fanouškovský remaster</div><h1>Posel smrti</h1><p>Vraťte se na panství Black Mirror. Porovnejte původní hru s remasterem ve všech šesti kapitolách.</p><div class="row"><a class="btn fill" href="#lokace">'+sym('Columns2')+' Porovnat lokace</a><a class="hero-preview" href="#animace?detail=s-'+hero.id+'"><span class="film-still"><img width="560" height="280" src="media/scenes/IV-1227-s.webp" alt=""><i>'+sym('Play')+'</i></span><span>Pustit ukázku<small>Maják · 0:04</small></span></a></div></div><div class="corner"><span>IV &nbsp; / &nbsp; Maják</span><div class="choices">'+choice('hero','before','Originál','after')+choice('hero','after','Remaster','after')+'</div></div><button class="jump-chapters" type="button" data-jump="kapitoly">'+sym('ChevronDown')+' Přejít na kapitoly</button></div></div>'+
  '<section class="wrap" id="kapitoly" tabindex="-1" aria-label="Kapitoly">'+rowHead('Kapitoly','lokace','Všechny lokace')+'<div class="tiles">'+chapters.map((name,i)=>'<a class="tile" href="#lokace?kap='+(i+1)+'"><img loading="lazy" decoding="async" data-src="'+scene(covers[i]).thumb+'" alt=""><div class="roman">'+numerals[i+1]+'</div><div><h3>'+name+'</h3><span class="sub">'+scenes.filter(s=>s.chapter===i+1).length+' záběrů</span></div></a>').join('')+'</div></section>'+
  '<section class="wrap">'+rowHead('Postavy','postavy','Všechny postavy')+'<div class="grid cast">'+rows(['samuel','viktorie','bates','robert','james'].map(id=>characters.find(c=>c.id===id)),'postavy')+'</div></section>'+
  '<section class="wrap">'+rowHead('Pohyb ve hře','animace','Všechny ukázky')+'<div class="grid">'+rows(['I-10a1','10ad','III-110f','VI-11dd'].map(id=>clips.find(c=>c.id==='s-'+id)).filter(Boolean),'animace')+'</div></section>'
@@ -321,14 +321,27 @@ async function downloads(){
  }catch{p.innerHTML='Stav vydání se nepodařilo načíst. <a class="action" href="https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout">Otevřít stránku instalátorů online</a>'}
 }
 const header=$('header'),menu=$('#menu'),nav=$('#nav')
+const sparks=$$('.soul-key .spark')
 const stones=['green','gold','blue','white','red']
 let stone=0
-document.addEventListener('click',event=>{
+// WebKit na dotykových zařízeních posílá klepnutí do běžného textu
+// jen v případě, že je posluchač přímo v jeho stromu prvků.
+document.body.addEventListener('click',event=>{
  // Popisek vyhledávání předá kliknutí poli. Počítáme jen událost na poli.
  const label=event.target.closest('label')
  if(label?.control&&event.target!==label.control)return
  stone=(stone+1)%stones.length
- header.dataset.stone=stones[stone]
+ document.body.dataset.stone=stones[stone]
+ if(!prefersMotion.matches)return
+ for(const spark of sparks){
+   spark.getAnimations().forEach(a=>a.cancel())
+   spark.animate([
+     {opacity:0,transform:'translate(-50%,-50%) scale(.18) rotate(-26deg)'},
+     {opacity:.94,transform:'translate(-50%,-50%) scale(1.04) rotate(4deg)',offset:.33},
+     {opacity:.42,transform:'translate(-50%,-50%) scale(.74) rotate(32deg)',offset:.64},
+     {opacity:0,transform:'translate(-50%,-50%) scale(.3) rotate(58deg)'}
+   ],{duration:540,easing:'ease-out'})
+ }
 },{capture:true,passive:true})
 const menuIcons={uvod:'BookOpen',lokace:'Map',postavy:'UserRound',predmety:'KeyRound',rozhovory:'MessagesSquare',animace:'Clapperboard',novinky:'ScrollText'}
 $('.nav-links').innerHTML=Object.entries(sections).map(([id,label])=>

@@ -22,12 +22,15 @@ main:focus{outline:none}.skip{position:fixed;left:8px;top:-150px;background:#111
 .brand img{object-fit:contain;filter:drop-shadow(0 1px 5px #b1ca7e23)}
 /* Kámen klíče duší. Barevná vrstva zachová odlesky původní ikony. */
 .soul-key{position:relative;display:block;flex:none;isolation:isolate}
-header .brand .soul-key img{width:auto}
+.brand .soul-key img{width:auto}
 .soul-key::after{content:"";position:absolute;pointer-events:none;left:38.5%;top:13.6%;width:23%;height:11%;border-radius:50%;mix-blend-mode:color;background-color:var(--stone,transparent);transition:background-color .22s ease}
-header[data-stone="gold"]{--stone:#ffc018}
-header[data-stone="blue"]{--stone:#2173ff}
-header[data-stone="white"]{--stone:#fff}
-header[data-stone="red"]{--stone:#fa1439}
+body[data-stone="gold"]{--stone:#ffc018}
+body[data-stone="blue"]{--stone:#2173ff}
+body[data-stone="white"]{--stone:#fff}
+body[data-stone="red"]{--stone:#fa1439}
+.soul-key .spark{position:absolute;pointer-events:none;z-index:1;left:50%;top:19.1%;width:90%;aspect-ratio:1;opacity:0;color:var(--stone,#a4e95e);border-radius:50%;background:radial-gradient(circle,#fff 0%,currentColor 9%,transparent 68%)}
+.spark::before,.spark::after{content:"";position:absolute;inset:0;background:#fff9df;clip-path:polygon(50% 0,55% 43%,100% 50%,55% 57%,50% 100%,45% 57%,0 50%,45% 43%)}
+.spark::after{transform:rotate(45deg) scale(.5);opacity:.83}
 .brand small{display:block;font:10px/1.1 var(--body);color:var(--gold);letter-spacing:3.1px;text-transform:uppercase;padding-left:1px}
 nav{height:100%;gap:clamp(18px,2.4vw,48px)}
 .nav-links a{height:100%;display:flex;align-items:center;position:relative;color:#c3c4bf;font-size:15px}
@@ -42,7 +45,7 @@ nav{height:100%;gap:clamp(18px,2.4vw,48px)}
 #menu{display:none}
 .hero{position:relative;isolation:isolate;border-bottom:1px solid var(--line);background:#070b0e;overflow:hidden}
 .hero:after,.shade,.hero-bg,.tile:after{content:"";position:absolute;inset:0;pointer-events:none}
-.hero-bg{object-fit:cover;object-position:55% 7%;width:100%;height:100%;z-index:-3}
+.hero-bg{background:url(media/scenes/IV-1227-s.webp) 55% 7% / cover no-repeat;object-fit:cover;object-position:55% 7%;width:100%;height:100%;z-index:-3}
 .hero:after{z-index:-1;background:linear-gradient(90deg,rgba(6,9,12,.98),rgba(7,11,15,.85) 27%,rgba(7,10,14,.32) 50%,transparent 73%),linear-gradient(0deg,#070c0fca,transparent 30%)}
 .hero .wrap{position:relative;height:clamp(474px,38vw,674px);display:flex;align-items:center}
 .story{width:55%;padding-bottom:12px}
@@ -132,7 +135,7 @@ input[type=search]{background:none;min-width:0;width:183px;color:var(--paper);bo
 }
 @media(max-width:940px){
  .tiles{grid-template-columns:repeat(3,1fr);gap:15px}.tile{aspect-ratio:.94;padding:17px}.tile h3{font-size:25px}
- .hero .wrap{height:465px}.story{width:68%}.hero-bg{object-position:67% 7%}
+ .hero .wrap{height:465px}.story{width:68%}.hero-bg{object-position:67% 7%;background-position:67% 7%}
  .corner{bottom:19px}.corner>span{font-size:12px}
  .grid{gap:14px}.info{padding:13px}.info h3{font-size:22px}
  .dl{gap:15px}
@@ -242,7 +245,7 @@ img[data-src].loaded,img[data-src].broken{opacity:1}
 @media(max-width:700px){
  .hero .wrap{height:auto;min-height:565px;padding-top:clamp(195px,54vw,264px);padding-bottom:115px}
  .hero .story{padding:0}
- .hero-bg{height:72%;object-position:77% top}
+ .hero-bg{height:72%;object-position:77% top;background-position:77% top}
  .hero .row{flex-wrap:nowrap}
  .hero .row .btn{flex:1 1 auto;padding:0 8px;min-height:46px}
  .corner{bottom:53px}
@@ -436,6 +439,34 @@ img[data-src].loaded,img[data-src].broken{opacity:1}
  .dl .btn{padding-inline:7px}
 }
 
+/* Ukázka v úvodu */
+.hero .row{gap:clamp(16px,1.8vw,30px)}
+.hero-preview{display:inline-flex;align-items:center;gap:12px;color:var(--paper);font-size:15px}
+.hero-preview small{display:block;font-size:12px;color:#cbb990;margin-top:2px}
+.film-still{display:grid;place-items:center;position:relative;overflow:hidden;width:clamp(98px,8.4vw,145px);aspect-ratio:1.88;border:1px solid #dcbf8280;border-radius:4px;background:#0b0f11;transition:border-color .22s}
+.film-still img{width:100%;height:100%;position:absolute;object-fit:cover;filter:brightness(1.28);transition:transform .55s}
+.film-still i{position:relative;display:grid;place-items:center;width:32px;height:32px;color:#fce0aa;background:#0a0e10b8;border:1px solid currentColor;border-radius:50%;transition:background .22s,color .22s}
+.film-still svg{width:14px;height:14px;fill:currentColor;margin-left:2px}
+.hero-preview:is(:hover,:focus-visible) .film-still{border-color:var(--gold)}
+.hero-preview:is(:hover,:focus-visible) i{background:var(--gold);color:#110f0b}
+@media (prefers-reduced-motion:no-preference){
+ .hero-preview:is(:hover,:focus-visible) img{transform:scale(1.09)}
+}
+@media(max-width:700px){
+ .hero .row{gap:12px;justify-content:space-between}
+ .hero-preview{gap:8px;font-size:14px}
+ .film-still{width:clamp(70px,21vw,110px);min-height:44px}
+ .film-still i{width:26px;height:26px}
+ .film-still svg{width:12px;height:12px}
+ .hero-preview small{font-size:11px}
+}
+@media(max-width:365px){
+ .hero .row{gap:8px}
+ .hero-preview{font-size:13px;gap:6px}
+ .hero-preview small{font-size:10px}
+ .film-still{width:60px}
+}
+
 /* Autoři */
 footer{padding-bottom:var(--bottom)}
 footer .wrap{font-size:14px}
@@ -445,7 +476,11 @@ footer .wrap{font-size:14px}
 .credits .brand small{font-size:9px;letter-spacing:2px;margin-top:4px}
 .credits .stamp{letter-spacing:.15em;font-size:10px;margin-bottom:7px}
 .author{font:30px/1.1 var(--title);color:var(--paper)}
-.thanks{flex:1;max-width:480px}
+.thanks{flex:1;max-width:560px;text-wrap:pretty}
+.thanks p:not(.stamp)+p{margin-top:10px}
+.thanks a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#dcbb7b70}
+.thanks a:hover{color:var(--paper)}
+.thanks svg{width:13px;height:13px;margin-left:4px;vertical-align:-1px}
 .thanks strong{color:var(--paper);font-weight:500}
 .footline{border-top:1px solid var(--line);gap:26px;padding:16px 0;font-size:13px}
 .footline p{flex:1;color:#9da3a2}

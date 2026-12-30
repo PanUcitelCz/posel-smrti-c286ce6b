@@ -2,7 +2,7 @@
 
 [Otevřít Kroniku](https://panucitelcz.github.io/posel-smrti-c286ce6b/)
 
-Fanouškovský remaster hry od Future Games. Procházejte všech šest kapitol, srovnejte původní lokace s novými a přehrajte si ukázky pohybu postav. Galerie obsahuje i závěr příběhu.
+Fanouškovský remaster hry od týmů Future Games a Unknown Identity. Procházejte všech šest kapitol, srovnejte původní lokace s novými a přehrajte si ukázky pohybu postav. Galerie obsahuje i závěr příběhu.
 
 Každá lokace, postava, položka inventáře a ukázka má vlastní stránku s odkazem ke sdílení. Šipkami ← a → listujete ve vybraných záznamech. Přes odkaz zpět nebo klávesu Esc se vrátíte k výběru. V [Novinkách](https://panucitelcz.github.io/posel-smrti-c286ce6b/#novinky) najdete u každé změny obrázek ze hry nebo z příslušné ukázky.
 
@@ -19,6 +19,6 @@ Na webu najdete zmenšené ukázky v rozlišení až 2 880 × 1 800 bodů. Všec
 
 ## Tvůrci a poděkování
 
-Hlavním tvůrcem fanouškovského remasteru je Mgr. Petr Breit. Děkujeme vývojářům ze studia Future Games za původního Posla smrti.
+Hlavním tvůrcem fanouškovského remasteru je Mgr. Petr Breit. Děkuji týmům Future Games a Unknown Identity za původního Posla smrti. Vážím si práce studia Experience na novém dílu [Posel smrti: Pouto krve](https://poselsmrti.cz/).
 
 Písmo EB Garamond a ikony Lucide používáme podle [licence písma](catalog/EB-Garamond-LICENSE.txt) a [licence ikon](catalog/Lucide-LICENSE.txt). Práva k původní hře náleží příslušným držitelům. Jde o nezávislý projekt.
