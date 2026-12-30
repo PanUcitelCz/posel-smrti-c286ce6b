@@ -320,7 +320,7 @@ async function downloads(){
   p.textContent=''
  }catch{p.innerHTML='Stav vydání se nepodařilo načíst. <a class="action" href="https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout">Otevřít stránku instalátorů online</a>'}
 }
-const header=$('header'),menu=$('#menu'),nav=$('#nav')
+const menu=$('#menu'),nav=$('#nav')
 const sparks=$$('.soul-key .spark')
 const stones=['green','gold','blue','white','red']
 let stone=0
@@ -410,8 +410,8 @@ document.addEventListener('click',e=>{
    window.scrollTo({top:0,behavior:prefersMotion.matches?'smooth':'instant'})
  }else jump(document.getElementById(target.dataset.jump),target.classList.contains('skip'))
 })
-header.addEventListener('click',e=>{
- const link=e.target.closest('a')
+document.addEventListener('click',e=>{
+ const link=e.target.closest('header a, footer a[href^="#"]')
  if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return
  const fromDrawer=menuOpen()
  if(fromDrawer)toggleMenu(false)
