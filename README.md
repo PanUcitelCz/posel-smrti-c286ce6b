@@ -14,7 +14,7 @@ Každá lokace, postava, položka inventáře a ukázka má vlastní stránku s 
 
 Při přechodu z verze 15.3.10 RC1 nebo starší je potřeba jednou stáhnout nový instalátor a spustit novou kopii hry. Přímá aktualizace vyžaduje podepsaný rozdílový balíček pro vaši verzi a systém. Pokud chybí nebo je hra nainstalovaná pro všechny uživatele Windows, stáhněte si nový instalátor z webu.
 
-[Instalace pro macOS a Windows](https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout) obsahuje všech šest kapitol s českým dabingem. Doporučujeme alespoň 16 GB volného místa. Instalační program kontroluje otisky SHA-256 jednotlivých balíčků. Každý instalátor vybere 14 balíčků pro daný systém. Při pokračování po přerušení vyberte stejný typ instalace a cílovou složku.
+[Instalace pro macOS a Windows](https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout) obsahuje všech šest kapitol s českým dabingem. Doporučujeme alespoň 16 GB volného místa. Instalátor automaticky stáhne a ověří 14 balíčků pro váš systém. Při pokračování po přerušení vyberte stejný typ instalace a cílovou složku.
 
 | Systém | Instalátor | Herní data ke stažení | Hra po instalaci |
 |---|---:|---:|---:|
@@ -29,11 +29,9 @@ Přehrávač ukazuje rozlišení aktuálního videa. Tlačítkem **Plná kvalita
 
 Po kliknutí na **Stáhnout** v [Kronice](https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout) se pod tlačítky otevře názorný návod. Můžete si ho projít i předem přes **Instalace krok za krokem**. Ukázky znázorňují, co najdete ve svém počítači. Nic v něm samy nemění.
 
-První krok slouží ke kontrole balíčku. Klikněte na **Vybrat soubor ke kontrole** a vyberte právě stažený ZIP nebo EXE. Prohlížeč porovná SHA-256 souboru s vydáním přímo na zařízení. Soubor ani výsledek se nikam neodesílá. Pokud se liší, nepokračujte. Ani shoda nenahrazuje ověření bezpečnosti programu.
-
 ### Instalace ve Windows
 
-Po ověření souboru spusťte `PoselSmrti-Setup-Windows-x64.exe` a vyberte, kdo bude hru používat.
+Ve složce **Stažené soubory** spusťte `PoselSmrti-Setup-Windows-x64.exe` a vyberte, kdo bude hru používat.
 
 - **Jen pro mě** doporučujeme pro běžnou instalaci. Nepotřebujete oprávnění správce a další aktualizace můžete instalovat přímo z herního menu.
 - **Pro všechny uživatele** nainstaluje hru do složky `Program Files` po potvrzení správcem. Při aktualizaci stáhněte nový instalátor, v průvodci zvolte stejnou možnost a znovu potvrďte instalaci jako správce.
@@ -44,17 +42,7 @@ V obou případech si můžete nechat vytvořit zástupce na ploše i v nabídce
 
 **Instalace na vlastní riziko.** Apple neověřil instalátor ani hru. Mac může první spuštění zablokovat.
 
-**1. Ověřte stažený ZIP.** Můžete použít kontrolu přímo v Kronice nebo následující ruční postup. Než rozbalíte `PoselSmrti-Setup-macOS-arm64.zip`, porovnejte jeho kontrolní součet SHA-256 s údajem u [instalátoru pro Mac](https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout). Máte-li ZIP ve složce Stažené soubory, můžete v Terminálu použít tento příkaz.
-
-```sh
-shasum -a 256 ~/Downloads/PoselSmrti-Setup-macOS-arm64.zip
-```
-
-U verze 15.3.11 RC1 musí před názvem souboru vyjít `08554d27e08ab7a1eb2c70d2b2e6debb66638b41d4b2f8d3a5544dbb759e7121`. Pokud se liší byť jediný znak, nepokračujte. Shoda potvrzuje, že máte stejný soubor jako na webu. Sama o sobě nezaručuje bezpečnost aplikace.
-
-**Prohlížeč ZIP rozbalil a smazal?** Aplikaci zatím neotevírejte. V [Safari → Nastavení → Obecné](https://support.apple.com/cs-cz/guide/safari/ibrw1072/mac) zrušte zaškrtnutí volby „Bezpečné soubory po stažení otvírat“ nebo použijte prohlížeč, který ZIP ponechá. Stáhněte ZIP znovu a po kontrole použijte jen instalátor z ověřeného archivu.
-
-**2. Zkontrolujte hlášku macOS.** Pokud zdroji důvěřujete a součet souhlasí, rozbalte ZIP a otevřete **PoselSmrti-Setup**. Může se zobrazit toto upozornění.
+**1. Otevřete instalátor.** Ve Finderu rozbalte `PoselSmrti-Setup-macOS-arm64.zip` a otevřete **PoselSmrti-Setup**. Pokud prohlížeč ZIP rozbalil automaticky, otevřete rovnou aplikaci. Může se zobrazit toto upozornění.
 
 > **Soubor PoselSmrti-Setup nebyl otevřen**
 >
@@ -62,9 +50,11 @@ U verze 15.3.11 RC1 musí před názvem souboru vyjít `08554d27e08ab7a1eb2c70d2
 
 V tomto případě Apple nemohl aplikaci ověřit. **Pokud Mac zjistí malware, ohlásí poškozený soubor nebo varuje, že aplikace poškodí počítač, aplikaci neotevírejte ani nepovolujte výjimku.**
 
-**3. Rozhodněte o výjimce pro tuto aplikaci.** U výše uvedené hlášky klikněte na **Hotovo**. V nabídce Apple otevřete **Nastavení systému → Soukromí a zabezpečení**. Dole u názvu **PoselSmrti-Setup** klikněte na **Přesto otevřít**. Tlačítkem **Otevřít** potvrďte výjimku jen tehdy, pokud zdroji důvěřujete. [Návod podpory Apple](https://support.apple.com/cs-cz/102445)
+**2. Rozhodněte o výjimce pro tuto aplikaci.** U výše uvedené hlášky klikněte na **Hotovo**. V nabídce Apple otevřete **Nastavení systému → Soukromí a zabezpečení**. Dole u názvu **PoselSmrti-Setup** klikněte na **Přesto otevřít**. Tlačítkem **Otevřít** potvrďte výjimku jen tehdy, pokud zdroji důvěřujete. [Návod podpory Apple](https://support.apple.com/cs-cz/102445)
 
-Výjimka platí jen pro instalátor. Pokud Mac při prvním spuštění neověří ani samotnou hru, zkontrolujte její název a původ a rozhodněte o ní zvlášť.
+**3. Vyberte složku pro hru.** V instalátoru zvolte **Pokračovat**, vyberte místo na disku a potvrďte tlačítkem **Vybrat**. Počkejte na dokončení instalace.
+
+**4. Spusťte hru.** Zvolte **Ukázat ve Finderu** a dvakrát klikněte na nainstalovanou hru. Výjimka platí jen pro instalátor. Pokud Mac při prvním spuštění neověří ani samotnou hru, zkontrolujte její název a původ a rozhodněte o ní zvlášť.
 
 ## Tvůrci a poděkování
 

@@ -441,36 +441,29 @@ function platform([id,name,sub,path]){
  (d?'<dl>'+[['Instalátor',d.setup],['Herní data ke stažení',d.download],['Hra po instalaci',d.installed]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>':'')+
  '<div id="'+id+'"><button class="btn" disabled>Připravujeme pro '+name+'</button></div></article>'
 }
-function installGuide(id,file,hash,version){
+function installGuide(id,file,version){
  const mac=id==='mac', device=mac?'Mac':'Windows'
  const section=$('#'+id), download=section.querySelector('a')
- const zipHelp=mac?`<details><summary>Stažený ZIP nevidím</summary>
-   <p>Safari ho mohlo rozbalit. V nabídce <strong>Safari → Nastavení → Obecné</strong> zrušte zaškrtnutí „Bezpečné soubory po stažení otvírat“ a stáhněte ZIP znovu. <a href="https://support.apple.com/cs-cz/guide/safari/ibrw1072/mac" target="_blank" rel="noopener noreferrer">Nápověda pro Safari ↗</a></p></details>`:''
  const apple='<a href="https://support.apple.com/cs-cz/102445" target="_blank" rel="noopener noreferrer">Jak funguje výjimka na Macu ↗</a>'
  const name='Posel smrti '+version
  const warning=mac?'<strong>Instalace na vlastní riziko.</strong> Apple neověřil instalátor ani hru. Mac může první spuštění zablokovat.':'<strong>Jen pro mě</strong> umožní aktualizace z menu bez správce. <strong>Pro všechny uživatele</strong> vyžaduje správce a další aktualizace přes instalátor.'
- const check=`<p>Pokud jste soubor ještě nestáhli, použijte tlačítko <strong>Stáhnout pro ${device}</strong> výše. Počkejte, až se stahování dokončí.</p>
-   <p>Klikněte na <strong>Vybrat soubor ke kontrole</strong>. Ve složce Stažené soubory vyberte <strong>${file}</strong>. Soubor se zkontroluje jen ve vašem prohlížeči. Nikam se neodesílá.</p>
-   <p>Pokračujte v instalaci, jen když soubor souhlasí a tomuto projektu důvěřujete. Kontrola ověřuje shodu s vydáním, bezpečnost hry sama nezaručuje.</p>${zipHelp}`
  const noGo='<p class="stop-note"><strong>Kdy skončit</strong> Pokud systém hlásí nalezený malware, poškozený soubor nebo nebezpečí poškození počítače, aplikaci neotevírejte ani nepovolujte výjimku.</p>'
  const steps=mac?[
-  ['Ověřte stažený ZIP',check],
-  ['Otevřete instalátor',`<p>Ve Finderu otevřete <strong>Stažené soubory</strong>. Dvakrát klikněte na ověřený ZIP a potom na rozbalenou aplikaci <strong>PoselSmrti-Setup</strong>.</p>
-    <p>Pokud se objeví průvodce instalací, přejděte na krok 4. Pokud Apple pouze nedokázal aplikaci ověřit, klikněte v upozornění na <strong>Hotovo</strong>. Tím soubor zachováte.</p>${noGo}`,
+  ['Otevřete instalátor',`<p>Ve Finderu otevřete <strong>Stažené soubory</strong>. Dvojklikem rozbalte <strong>${file}</strong>. Pokud ho prohlížeč rozbalil sám, tento krok přeskočte. Otevřete aplikaci <strong>PoselSmrti-Setup</strong>.</p>
+    <p>Pokud se objeví průvodce instalací, přejděte na krok 3. Pokud Apple pouze nedokázal aplikaci ověřit, klikněte v upozornění na <strong>Hotovo</strong>. Tím soubor zachováte.</p>${noGo}`,
     'Upozornění macOS',['Soubor PoselSmrti-Setup nebyl otevřen','Apple nemohl ověřit, zda aplikace neobsahuje malware.','Přesunout do koše','Hotovo']],
   ['Povolte jen PoselSmrti-Setup',`<p>Vlevo nahoře otevřete nabídku Apple a klikněte na <strong>Nastavení systému</strong>. Vlevo vyberte <strong>Soukromí a zabezpečení</strong>. Vpravo sjeďte dolů do části Zabezpečení.</p>
-    <p>Ujistěte se, že je u upozornění uvedeno <strong>PoselSmrti-Setup</strong>. Pouze pokud soubor souhlasí a důvěřujete jeho zdroji, zvolte <strong>Přesto otevřít</strong> a potvrďte otevření v macOS. Ostatní nastavení ponechte beze změny.</p>
-    <p>Tlačítko chybí? Zkuste ověřený instalátor ve Finderu znovu otevřít a vraťte se sem. Pokud volba dál chybí, ochranu nevypínejte. ${apple}</p>`,
+    <p>Ujistěte se, že je u upozornění uvedeno <strong>PoselSmrti-Setup</strong>. Pouze pokud zdroji důvěřujete, zvolte <strong>Přesto otevřít</strong> a potvrďte otevření v macOS. Ostatní nastavení ponechte beze změny.</p>
+    <p>Tlačítko chybí? Zkuste instalátor ve Finderu znovu otevřít a vraťte se sem. Pokud volba dál chybí, ochranu nevypínejte. ${apple}</p>`,
     'Nastavení systému',['Soukromí a zabezpečení','Zabezpečení','PoselSmrti-Setup','Přesto otevřít']],
   ['Vyberte složku pro hru',`<p>V instalátoru klikněte na <strong>Pokračovat</strong>. Vyberte složku, kam běžně ukládáte své soubory, a klikněte na <strong>Vybrat</strong>. Hra si uvnitř vytvoří vlastní složku.</p>
     <p>Na disku doporučujeme alespoň 16 GB volného místa. Nechte doběhnout všech 14 balíčků. Když instalaci pozastavíte, příště vyberte stejnou složku.</p>`,
     'Instalace hry Posel smrti',['Pokračovat','Kam chceš nainstalovat hru?','Složka pro hru','Vybrat']],
   ['Spusťte hru',`<p>Po dokončení zvolte <strong>Ukázat ve Finderu</strong>. Dvakrát klikněte na <strong>${name}</strong>. První spuštění může trvat déle než minutu.</p>
-    <p>Výjimka pro instalátor se na hru nevztahuje. Pokud Apple pouze nemohl ověřit nově nainstalovanou hru, zvolte <strong>Hotovo</strong>. Zopakujte krok 3, tentokrát výhradně pro právě nainstalovanou hru. Pokud název nesedí, nepokračujte.</p>${noGo}`,
+    <p>Výjimka pro instalátor se na hru nevztahuje. Pokud Apple pouze nemohl ověřit nově nainstalovanou hru, zvolte <strong>Hotovo</strong>. Zopakujte krok 2, tentokrát výhradně pro právě nainstalovanou hru. Pokud název nesedí, nepokračujte.</p>${noGo}`,
     'Instalace hry Posel smrti',['Hra je připravená.','100 %','Ukázat ve Finderu']]
  ]:[
-  ['Ověřte instalační soubor',check],
-  ['Spusťte průvodce',`<p>V Průzkumníku otevřete <strong>Stažené soubory</strong>. Dvakrát klikněte na ověřený soubor <strong>${file}</strong>. V úvodním okně klikněte na <strong>Další</strong>.</p>
+  ['Spusťte průvodce',`<p>V Průzkumníku otevřete <strong>Stažené soubory</strong>. Dvakrát klikněte na soubor <strong>${file}</strong>. V úvodním okně klikněte na <strong>Další</strong>.</p>
     <p>Testovací instalátor zatím nemá ověřený podpis vydavatele. Pokud ho systém blokuje nebo si nejste jistí jeho původem, instalaci ukončete. Ochranu Windows nevypínejte.</p>${noGo}`,
     'Instalace hry Posel smrti',['Vítej v průvodci instalací','Doporučené volné místo na disku • 16 GB','Další  ›']],
   ['Vyberte umístění',`<p>Pro běžnou instalaci nechte <strong>Jen pro mě</strong> a předvyplněnou složku. Hra pak zvládne aktualizace přímo z menu. Jiný disk vyberete přes <strong>Procházet…</strong>.</p>
@@ -478,7 +471,7 @@ function installGuide(id,file,hash,version){
     <p>Zaškrtněte, kde chcete zástupce, a klikněte na <strong>Další</strong>.</p>`,
     'Kam chceš hru nainstalovat?',['◉  Jen pro mě','○  Pro všechny uživatele','☑  Přidat hru do nabídky Start','Další  ›']],
   ['Dokončete instalaci',`<p>Zkontrolujte cílovou složku a klikněte na <strong>Nainstalovat</strong>. Pokud jste zvolili instalaci pro všechny, potvrďte jen vlastní právě spuštěný instalátor.</p>
-    <p>Počkejte na stažení a ověření všech 14 balíčků. Při přerušení vyberte při dalším spuštění stejnou volbu i složku. Po dokončení klikněte na <strong>Dokončit</strong>.</p>
+    <p>Počkejte, až průvodce stáhne všech 14 balíčků. Při přerušení vyberte při dalším spuštění stejnou volbu i složku. Po dokončení klikněte na <strong>Dokončit</strong>.</p>
     <p>Hru spustíte přes zástupce nebo souborem <strong>PoselSmrti.exe</strong> v cílové složce.</p>`,
     'Instalace hry Posel smrti',['Instalace je dokončena','100 %','Dokončit']]
  ]
@@ -489,13 +482,6 @@ function installGuide(id,file,hash,version){
     <div><p id="${id}-warning">${warning}</p>
     <button class="how-toggle" id="${id}-toggle" aria-expanded="false" aria-controls="${id}-guide">Instalace krok za krokem ${sym('ChevronDown')}</button></div>
   </aside>`)
- const fileCheck=`<div class="zip-check">
-  <span class="type-mark">${mac?'ZIP':'EXE'}</span><strong>${file}</strong>
-  <input hidden type="file" id="${id}-file" accept="${mac?'.zip':'.exe'}" aria-label="Instalátor ke kontrole">
-  <button type="button" class="btn pick-source">Vybrat soubor ke kontrole</button>
-  <p role="status" id="${id}-result">Soubor zatím není ověřený.</p>
-  <details><summary>Očekávaný SHA-256</summary><code>${hash}</code></details>
- </div>`
  function drawing(title,lines){
   return `<figure class="os-example ${id}" aria-hidden="true"><figcaption>Názorná ukázka</figcaption><div>
    <div class="os-heading">${title}</div>
@@ -506,22 +492,20 @@ function installGuide(id,file,hash,version){
  <section id="${id}-guide" class="install-guide" aria-labelledby="${id}-heading" hidden>
    <div class="guide-head"><h2 id="${id}-heading" tabindex="-1">Instalace pro ${device}</h2><button class="guide-close">Zavřít návod ×</button></div>
    <div class="guide-progress"><span id="${id}-step" aria-live="polite"></span><div aria-hidden="true">${steps.map(()=>'<i></i>').join('')}</div></div>
-   ${steps.map(([heading,text,title,lines],i)=>`<div class="guide-page" hidden><div><h3 tabindex="-1">${heading}</h3>${text}</div>${i?drawing(title,lines):fileCheck}</div>`).join('')}
+   ${steps.map(([heading,text,title,lines])=>`<div class="guide-page" hidden><div><h3 tabindex="-1">${heading}</h3>${text}</div>${drawing(title,lines)}</div>`).join('')}
    <div class="guide-actions"><button class="action" id="${id}-prev">← Zpět</button>
    <button class="btn fill" id="${id}-next">Další krok →</button></div>
  </section>`)
  const el=s=>$('#'+id+'-'+s)
  const guide=el('guide'),toggle=el('toggle'),next=el('next'),prev=el('prev')
  const pages=Array.from(guide.querySelectorAll('.guide-page'))
- const input=el('file'),result=el('result')
- let index=0,sequence=0,blocked=false
+ let index=0
  function step(i,focus){
   index=i
   pages.forEach((p,j)=>p.hidden=j!==i)
   guide.querySelectorAll('.guide-progress i').forEach((bar,j)=>bar.classList.toggle('filled',j<=i))
   el('step').textContent='Krok '+(i+1)+' z '+steps.length
   prev.disabled=i===0
-  next.disabled=i===0 && blocked
   next.textContent=i===steps.length-1?'Zavřít návod':'Další krok →'
   if(focus){
    pages[i].querySelector('h3').focus({preventScroll:true})
@@ -538,41 +522,11 @@ function installGuide(id,file,hash,version){
   if(open)step(index,true)
   else {toggle.focus({preventScroll:true});toggle.scrollIntoView({block:'center'})}
  }
- function report(status,description){
-  result.dataset.state=status
-  result.textContent=description
-  blocked=status==='fail'||status==='busy'
-  next.disabled=index===0&&blocked
- }
- function reset(){
-  ++sequence
-  input.value=''
-  report('idle','Soubor zatím není ověřený.')
- }
- guide.querySelector('.pick-source').onclick=()=>input.click()
- input.onchange=async()=>{
-  const selected=input.files[0]
-  if(!selected)return
-  const serial=++sequence
-  input.value=''
-  const fail=()=>report('fail','Soubor nesouhlasí s vydáním. Neotevírejte ho. Vyberte správný soubor nebo ho stáhněte znovu.')
-  if(!selected.size||selected.size>32*1024*1024)return fail()
-  report('busy','Porovnávám soubor…')
-  try{
-   const digest=await crypto.subtle.digest('SHA-256',await selected.arrayBuffer())
-   if(sequence!==serial)return
-   const actual=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')
-   if(actual!==hash)return fail()
-   report('ok','Soubor souhlasí s vydáním '+version+'.')
-  }catch{
-   if(sequence===serial)report('fail','Soubor se nepodařilo ověřit. Zkuste aktuální prohlížeč a ověřte stažený soubor znovu.')
-  }
- }
  toggle.onclick=()=>show(guide.hidden)
  guide.querySelector('.guide-close').onclick=()=>show(false)
  prev.onclick=()=>{if(index>0)step(index-1,true)}
- next.onclick=()=>{if(index===steps.length-1)show(false);else if(!next.disabled)step(index+1,true)}
- download.addEventListener('click',()=>{reset();index=0;show(true)})
+ next.onclick=()=>{if(index===steps.length-1)show(false);else step(index+1,true)}
+ download.addEventListener('click',()=>{index=0;show(true)})
  step(0,false)
 }
 async function downloads(){
@@ -580,9 +534,9 @@ async function downloads(){
  '<div class="dl">'+platforms.map(platform).join('')+'</div><p id="progress" role="status">Ověřuji stav vydání…</p>'+
  `<div class="timeline">
    <div class="entry"><h2>Instalace</h2><div>
-    <p>Na cílovém disku doporučujeme 16 GB volného místa včetně rezervy. Velikosti uvádíme v desetinných MB a GB. Na Macu nejprve ověřte stažený ZIP podle návodu u tlačítka pro stažení.</p>
+    <p>Na cílovém disku doporučujeme 16 GB volného místa včetně rezervy. Velikosti uvádíme v desetinných MB a GB. Na Macu rozbalte ZIP a otevřete aplikaci PoselSmrti-Setup.</p>
     <p>Ve Windows spusťte soubor EXE a vyberte, kdo bude hru používat. V průvodci si můžete nechat vytvořit zástupce na ploše i v nabídce Start. Oba typy instalace obsahují stejnou verzi hry <strong>15.3.11 RC1</strong>. Pokud ji už máte, kvůli novému průvodci ji nemusíte instalovat znovu.</p>
-    <p>Instalátor zkontroluje volné místo a stáhne 14 balíčků pro váš systém včetně původních nahrávek. Každý ověří pomocí SHA-256. Po přerušení spusťte instalátor znovu se stejnou volbou a cílovou složkou.</p>
+    <p>Instalátor zkontroluje volné místo a stáhne 14 balíčků pro váš systém včetně původních nahrávek. Po přerušení spusťte instalátor znovu se stejnou volbou a cílovou složkou.</p>
    </div></div>
    <div class="entry"><h2>Aktualizace</h2><div>
     <p><strong>Přecházíte ze starší verze?</strong> Verzi 15.3.11 RC1 nainstalujte jednou ručně. Spusťte hru z nové složky. Pozice i nastavení zůstanou dostupné pod stejným uživatelským účtem.</p>
@@ -607,8 +561,8 @@ async function downloads(){
   for(const [id,file] of [['mac','PoselSmrti-Setup-macOS-arm64.zip'],['win','PoselSmrti-Setup-Windows-x64.exe']]){
    const hash=release.sha256[file]
    if(!/^[a-f0-9]{64}$/.test(hash))throw Error()
-   $('#'+id).innerHTML='<a class="btn fill" href="https://github.com/PanUcitelCz/posel-smrti-c286ce6b/releases/download/v'+release.version+'/'+file+'"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg>Stáhnout pro '+(id==='mac'?'Mac · ZIP':'Windows · EXE')+'</a><details><summary>Kontrolní součet SHA-256 '+sym('ChevronDown')+'</summary><code>'+hash+'</code></details>'
-   installGuide(id,file,hash,release.version)
+   $('#'+id).innerHTML='<a class="btn fill" href="https://github.com/PanUcitelCz/posel-smrti-c286ce6b/releases/download/v'+release.version+'/'+file+'"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg>Stáhnout pro '+(id==='mac'?'Mac · ZIP':'Windows · EXE')+'</a>'
+   installGuide(id,file,release.version)
   }
   p.textContent=''
  }catch{p.innerHTML='Stav vydání se nepodařilo načíst. <a class="action" href="https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout">Otevřít stránku instalátorů online</a>'}
