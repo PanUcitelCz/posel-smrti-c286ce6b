@@ -41,7 +41,7 @@ const numerals=['','I','II','III','IV','V','VI']
 const covers=['I-10ad','1103','III-110f','IV-1227','V-2092','VI-11dd']
 const scene=id=>scenes.find(s=>s.id===id)
 const sections={uvod:'Přehled',lokace:'Lokace',postavy:'Postavy',predmety:'Předměty',animace:'Animace',novinky:'Novinky'}
-const title={...sections,stahnout:'Stáhnout hru'}
+const title={...sections,stahnout:'Stahování je dočasně pozastaveno'}
 const esc=t=>String(t??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[k]))
 const sym=k=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[k]+'</svg>'
 const norm=x=>String(x).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')
@@ -228,11 +228,13 @@ function startHero(){
    prefersMotion.removeEventListener('change',motionChanged)
  }}
 }
+const pauseLead='Stahování pro Windows i macOS jsme dočasně pozastavili.'
+const pauseDetail='Řešíme právní otázky spojené s vydáním hry. Zatím se podívejte, jak by mohl remaster vypadat.'
 function home(){
  const shot=heroShots[heroIndex],hero=shot.data
  main.innerHTML='<div class="hero" aria-label="Lokace ze hry" role="region">'+
  '<div class="hero-picture"><img class="hero-placeholder" src="'+heroThumb(hero)+'" alt="" style="--fx:'+shot.x+'%;--fy:'+shot.y+'%"></div>'+
- '<div class="wrap"><div class="story"><div class="kicker">Fanouškovský remaster</div><h1>Posel smrti</h1><p>Vraťte se na panství Black Mirror. Porovnejte původní hru s remasterem ve všech šesti kapitolách.</p>'+
+ '<div class="wrap"><div class="story"><div class="kicker">Fanouškovský remaster</div><h1>Posel smrti</h1><p><strong>'+pauseLead+'</strong> '+pauseDetail+'</p>'+
  '<div class="row"><a class="btn fill" href="#lokace">'+sym('Columns2')+' Porovnat lokace</a>'+
  '<a class="hero-preview" href="'+heroURL(hero)+'"><span class="film-still"><img width="560" height="280" src="'+heroThumb(hero)+'" alt=""><i>'+sym('Play')+'</i></span><span>Pustit ukázku<small>'+heroTime(shot)+'</small></span></a></div></div>'+
  '<div class="corner"><a class="hero-place" href="#lokace?kap='+hero.chapter+'&detail='+hero.id+'"><span>'+esc(heroTitle(hero))+'</span>'+sym('ArrowUpRight')+'</a>'+
@@ -426,147 +428,14 @@ function news(slug){
   '<div class="journal-photo'+(a.image==='key.png'||a.actor?' portrait':'')+'"><img src="'+newsImage(a,true)+'" alt="'+esc(a.alt)+'" decoding="async"></div>'+
   '<div class="reading">'+a.body.map(([heading,paragraph])=>'<h2>'+esc(heading)+'</h2><p>'+esc(paragraph)+'</p>').join('')+
   (a.links?'<div class="row">'+a.links.map(([url,label,icon])=>link(esc(url),esc(label),icon)).join('')+'</div>':'')+
-  '<div class="journal-end"><a class="btn fill" href="#stahnout"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg> Stáhnout nejnovější verzi</a>'+
+  '<div class="journal-end"><a class="btn fill" href="#animace">'+sym('Play')+' Prohlédnout ukázky</a>'+
   '<a class="action" href="#novinky">'+sym('ArrowLeft')+' Všechny novinky</a></div></div></article>'
  setupDetailNavigation()
 }
-const platforms=[
- ['mac','macOS','Apple Silicon · macOS 13 a novější','<path d="M17.08 12.77c-.03-2.85 2.33-4.24 2.43-4.31-1.33-1.95-3.41-2.21-4.15-2.24-1.77-.18-3.45 1.04-4.35 1.04-.89 0-2.25-1.02-3.7-.99-1.91.03-3.68 1.11-4.66 2.82-1.99 3.46-.51 8.58 1.43 11.39.95 1.37 2.07 2.91 3.56 2.85 1.43-.06 1.96-.92 3.7-.92 1.72 0 2.22.92 3.73.89 1.54-.03 2.52-1.4 3.46-2.77a12.3 12.3 0 0 0 1.57-3.2c-.04-.01-2.99-1.15-3.02-4.56ZM15.69.72c.16 1.35-.41 2.8-1.22 3.78-.84 1.01-2.23 1.79-3.55 1.69-.18-1.34.49-2.81 1.25-3.7C13.03 1.49 14.5.78 15.69.72Z" transform="translate(1 0)"/>'],
- ['win','Windows','64bitový systém · x64','<path d="M1 1h10.3v10.3H1zM12.7 1H23v10.3H12.7zM1 12.7h10.3V23H1zM12.7 12.7H23V23H12.7z"/>']
-]
-function platform([id,name,sub,path]){
- const d=window.VELIKOSTI?.[id]
- return '<article><div class="system"><div class="platform-icon"><svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg></div>'+
- '<div><h2>'+name+'</h2><p>'+sub+'</p></div></div>'+
- (d?'<dl>'+[['Instalátor',d.setup],['Herní data ke stažení',d.download],['Hra po instalaci',d.installed]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>':'')+
- '<div id="'+id+'"><button class="btn" disabled>Připravujeme pro '+name+'</button></div></article>'
-}
-function installGuide(id,file,version){
- const mac=id==='mac', device=mac?'Mac':'Windows'
- const section=$('#'+id), download=section.querySelector('a')
- const apple='<a href="https://support.apple.com/cs-cz/102445" target="_blank" rel="noopener noreferrer">Jak funguje výjimka na Macu ↗</a>'
- const name='Posel smrti '+version
- const warning=mac?'<strong>Instalace na vlastní riziko.</strong> Apple neověřil instalátor ani hru. Mac může první spuštění zablokovat.':'<strong>Jen pro mě</strong> umožní aktualizace z menu bez správce. <strong>Pro všechny uživatele</strong> vyžaduje správce a další aktualizace přes instalátor.'
- const noGo='<p class="stop-note"><strong>Kdy skončit</strong> Pokud systém hlásí nalezený malware, poškozený soubor nebo nebezpečí poškození počítače, aplikaci neotevírejte ani nepovolujte výjimku.</p>'
- const steps=mac?[
-  ['Otevřete instalátor',`<p>Ve Finderu otevřete <strong>Stažené soubory</strong>. Dvojklikem rozbalte <strong>${file}</strong>. Pokud ho prohlížeč rozbalil sám, tento krok přeskočte. Otevřete aplikaci <strong>PoselSmrti-Setup</strong>.</p>
-    <p>Pokud se objeví průvodce instalací, přejděte na krok 3. Pokud Apple pouze nedokázal aplikaci ověřit, klikněte v upozornění na <strong>Hotovo</strong>. Tím soubor zachováte.</p>${noGo}`,
-    'Upozornění macOS',['Soubor PoselSmrti-Setup nebyl otevřen','Apple nemohl ověřit, zda aplikace neobsahuje malware.','Přesunout do koše','Hotovo']],
-  ['Povolte jen PoselSmrti-Setup',`<p>Vlevo nahoře otevřete nabídku Apple a klikněte na <strong>Nastavení systému</strong>. Vlevo vyberte <strong>Soukromí a zabezpečení</strong>. Vpravo sjeďte dolů do části Zabezpečení.</p>
-    <p>Ujistěte se, že je u upozornění uvedeno <strong>PoselSmrti-Setup</strong>. Pouze pokud zdroji důvěřujete, zvolte <strong>Přesto otevřít</strong> a potvrďte otevření v macOS. Ostatní nastavení ponechte beze změny.</p>
-    <p>Tlačítko chybí? Zkuste instalátor ve Finderu znovu otevřít a vraťte se sem. Pokud volba dál chybí, ochranu nevypínejte. ${apple}</p>`,
-    'Nastavení systému',['Soukromí a zabezpečení','Zabezpečení','PoselSmrti-Setup','Přesto otevřít']],
-  ['Vyberte složku pro hru',`<p>V instalátoru klikněte na <strong>Pokračovat</strong>. Vyberte složku, kam běžně ukládáte své soubory, a klikněte na <strong>Vybrat</strong>. Hra si uvnitř vytvoří vlastní složku.</p>
-    <p>Na disku doporučujeme alespoň 16 GB volného místa. Nechte doběhnout všech 14 balíčků. Když instalaci pozastavíte, příště vyberte stejnou složku.</p>`,
-    'Instalace hry Posel smrti',['Pokračovat','Kam chceš nainstalovat hru?','Složka pro hru','Vybrat']],
-  ['Spusťte hru',`<p>Po dokončení zvolte <strong>Ukázat ve Finderu</strong>. Dvakrát klikněte na <strong>${name}</strong>. První spuštění může trvat déle než minutu.</p>
-    <p>Výjimka pro instalátor se na hru nevztahuje. Pokud Apple pouze nemohl ověřit nově nainstalovanou hru, zvolte <strong>Hotovo</strong>. Zopakujte krok 2, tentokrát výhradně pro právě nainstalovanou hru. Pokud název nesedí, nepokračujte.</p>${noGo}`,
-    'Instalace hry Posel smrti',['Hra je připravená.','100 %','Ukázat ve Finderu']]
- ]:[
-  ['Spusťte průvodce',`<p>V Průzkumníku otevřete <strong>Stažené soubory</strong>. Dvakrát klikněte na soubor <strong>${file}</strong>. V úvodním okně klikněte na <strong>Další</strong>.</p>
-    <p>Testovací instalátor zatím nemá ověřený podpis vydavatele. Pokud ho systém blokuje nebo si nejste jistí jeho původem, instalaci ukončete. Ochranu Windows nevypínejte.</p>${noGo}`,
-    'Instalace hry Posel smrti',['Vítej v průvodci instalací','Doporučené volné místo na disku • 16 GB','Další  ›']],
-  ['Vyberte umístění',`<p>Pro běžnou instalaci nechte <strong>Jen pro mě</strong> a předvyplněnou složku. Hra pak zvládne aktualizace přímo z menu. Jiný disk vyberete přes <strong>Procházet…</strong>.</p>
-    <p>Pro instalaci do <strong>Program Files</strong> zvolte <strong>Pro všechny uživatele</strong>. Tato možnost vyžaduje oprávnění správce. Při dalším vydání použijte nový instalátor.</p>
-    <p>Obě volby pro zástupce <strong>Posel smrti 1 remaster</strong> s ikonou Samuela jsou předem zaškrtnuté. Pokud zástupce na ploše nebo v nabídce Start nechcete, zrušte příslušné zaškrtnutí. Klikněte na <strong>Další</strong>.</p>`,
-    'Kam chceš hru nainstalovat?',['◉  Jen pro mě','○  Pro všechny uživatele','☑  Vytvořit zástupce na ploše','☑  Přidat hru do nabídky Start','Další  ›']],
-  ['Dokončete instalaci',`<p>Zkontrolujte cílovou složku a klikněte na <strong>Nainstalovat</strong>. Pokud jste zvolili instalaci pro všechny, potvrďte jen vlastní právě spuštěný instalátor.</p>
-    <p>Počkejte, až průvodce stáhne všech 14 balíčků. Při přerušení vyberte při dalším spuštění stejnou volbu i složku. Po dokončení klikněte na <strong>Dokončit</strong>.</p>
-    <p>Hru spustíte přes zástupce <strong>Posel smrti 1 remaster</strong> nebo souborem <strong>PoselSmrti.exe</strong> v cílové složce. Hra se hned otevře v exkluzivním režimu celé obrazovky.</p>`,
-    'Instalace hry Posel smrti',['Instalace je dokončena','100 %','Dokončit']]
- ]
- download.setAttribute('aria-describedby',id+'-warning')
- section.insertAdjacentHTML('afterend',`
-  <aside class="mac-notice">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></svg>
-    <div><p id="${id}-warning">${warning}</p>
-    <button class="how-toggle" id="${id}-toggle" aria-expanded="false" aria-controls="${id}-guide">Instalace krok za krokem ${sym('ChevronDown')}</button></div>
-  </aside>`)
- function drawing(title,lines){
-  return `<figure class="os-example ${id}" aria-hidden="true"><figcaption>Názorná ukázka</figcaption><div>
-   <div class="os-heading">${title}</div>
-   ${lines.map((s,i)=>'<div class="os-row'+(i===lines.length-1?' indicated':'')+'">'+s+'</div>').join('')}
-   </div></figure>`
- }
- $('.dl').insertAdjacentHTML('afterend',`
- <section id="${id}-guide" class="install-guide" aria-labelledby="${id}-heading" hidden>
-   <div class="guide-head"><h2 id="${id}-heading" tabindex="-1">Instalace pro ${device}</h2><button class="guide-close">Zavřít návod ×</button></div>
-   <div class="guide-progress"><span id="${id}-step" aria-live="polite"></span><div aria-hidden="true">${steps.map(()=>'<i></i>').join('')}</div></div>
-   ${steps.map(([heading,text,title,lines])=>`<div class="guide-page" hidden><div><h3 tabindex="-1">${heading}</h3>${text}</div>${drawing(title,lines)}</div>`).join('')}
-   <div class="guide-actions"><button class="action" id="${id}-prev">← Zpět</button>
-   <button class="btn fill" id="${id}-next">Další krok →</button></div>
- </section>`)
- const el=s=>$('#'+id+'-'+s)
- const guide=el('guide'),toggle=el('toggle'),next=el('next'),prev=el('prev')
- const pages=Array.from(guide.querySelectorAll('.guide-page'))
- let index=0
- function step(i,focus){
-  index=i
-  pages.forEach((p,j)=>p.hidden=j!==i)
-  guide.querySelectorAll('.guide-progress i').forEach((bar,j)=>bar.classList.toggle('filled',j<=i))
-  el('step').textContent='Krok '+(i+1)+' z '+steps.length
-  prev.disabled=i===0
-  next.textContent=i===steps.length-1?'Zavřít návod':'Další krok →'
-  if(focus){
-   pages[i].querySelector('h3').focus({preventScroll:true})
-   guide.scrollIntoView({block:'start'})
-  }
- }
- function show(open){
-  if(open){
-   const other=id==='mac'?'win':'mac',previous=$('#'+other+'-guide')
-   if(previous){previous.hidden=true;$('#'+other+'-toggle').setAttribute('aria-expanded','false')}
-  }
-  guide.hidden=!open
-  toggle.setAttribute('aria-expanded',String(open))
-  if(open)step(index,true)
-  else {toggle.focus({preventScroll:true});toggle.scrollIntoView({block:'center'})}
- }
- toggle.onclick=()=>show(guide.hidden)
- guide.querySelector('.guide-close').onclick=()=>show(false)
- prev.onclick=()=>{if(index>0)step(index-1,true)}
- next.onclick=()=>{if(index===steps.length-1)show(false);else step(index+1,true)}
- download.addEventListener('click',()=>{index=0;show(true)})
- step(0,false)
-}
-async function downloads(){
- main.innerHTML='<div class="wrap">'+intro('Stáhnout hru','Kompletní hra se všemi šesti kapitolami a českým dabingem. Vyberte si instalátor pro svůj systém.','Testovací vydání · 15.3.12 RC1')+
- '<div class="dl">'+platforms.map(platform).join('')+'</div><p id="progress" role="status">Ověřuji stav vydání…</p>'+
- `<div class="timeline">
-   <div class="entry"><h2>Instalace</h2><div>
-    <p>Na cílovém disku doporučujeme 16 GB volného místa včetně rezervy. Velikosti uvádíme v desetinných MB a GB. Na Macu rozbalte ZIP a otevřete aplikaci PoselSmrti-Setup.</p>
-    <p>Ve Windows spusťte soubor EXE a vyberte, kdo bude hru používat. Průvodce ve výchozím nastavení vytvoří na ploše i v nabídce Start zástupce <strong>Posel smrti 1 remaster</strong> s ikonou Samuela. Obě volby můžete změnit při výběru složky.</p>
-    <p>Instalátor zkontroluje volné místo a stáhne 14 balíčků pro váš systém včetně původních nahrávek. Po přerušení spusťte instalátor znovu se stejnou volbou a cílovou složkou.</p>
-   </div></div>
-   <div class="entry"><h2>Aktualizace</h2><div>
-    <p><strong>Máte verzi 15.3.10 RC1 nebo starší?</strong> Stáhněte si aktuální instalátor a spusťte hru z nové složky. Pozice i nastavení zůstanou dostupné pod stejným uživatelským účtem.</p>
-    <p><strong>Na Macu a ve Windows při volbě „Jen pro mě“</strong> můžete od verze 15.3.11 RC1 instalovat opravy přímo z hlavní nabídky, pokud je pro vaši verzi připravený balíček. Volbou <strong>Aktualizovat nyní</strong> stáhnete jen změněné soubory. Volbou <strong>Později</strong> odložíte nabídku do příštího spuštění. Hrát lze i bez připojení.</p>
-    <p>Při aktualizaci z menu hra ověří podpis a stažené soubory, zálohuje pozice i nastavení a sama se restartuje. Pokud nová verze nenaběhne do menu, obnoví předchozí verzi.</p>
-    <p><strong>Ve Windows při volbě „Pro všechny uživatele“</strong> si stáhněte nový instalátor, vyberte stejnou možnost a potvrďte instalaci jako správce. Instalátor použijte také tehdy, když přímá aktualizace pro vaši verzi chybí.</p>
-   </div></div>
-   <div class="entry"><h2>Před spuštěním</h2><div>
-    <p>Ve Windows je jako výchozí nastavené spuštění v exkluzivním režimu celé obrazovky. O plynulejších úvodních filmech a popiscích nad kurzorem se dočtete v <a class="action" href="#novinky?clanek=plynulejsi-uvod">novinkách verze 15.3.12 RC1</a>.</p>
-    <p>Při prvním spuštění může kontrola hry na Macu trvat déle než minutu. Vyčkejte, než se objeví hlavní nabídka.</p>
-    <p>Instalátor i hra pro Mac mají místní podpis bez ověření společností Apple. Instalátor pro Windows nemá ověřený podpis vydavatele. Systém proto může spuštění zablokovat.</p>
-    <p>Verze pro Windows byla vyzkoušena přes Wine. Ověření zvuku a grafických ovladačů na skutečném PC nás ještě čeká. Pro test všech kapitol je v instalaci program KontrolaKapitol.exe.</p>
-   </div></div>
-  </div></div>`
- const p=$('#progress')
- try{
-  const res=await fetch('vydani.json',{cache:'no-store'})
-  if(!res.ok)throw Error()
-  const release=await res.json()
-  if(!p.isConnected)return
-  if(!release.ready){p.textContent='Balíčky se nahrávají a ověřují. Obě instalačky budou ke stažení po dokončení kontroly.';return}
-  if(typeof release.version!=='string'||!/^\d+\.\d+\.\d+(?:-rc[1-9]\d*)?$/.test(release.version))throw Error()
-  for(const [id,file] of [['mac','PoselSmrti-Setup-macOS-arm64.zip'],['win','PoselSmrti-Setup-Windows-x64.exe']]){
-   const hash=release.sha256[file]
-   if(!/^[a-f0-9]{64}$/.test(hash))throw Error()
-   $('#'+id).innerHTML='<a class="btn fill" href="https://github.com/PanUcitelCz/posel-smrti-c286ce6b/releases/download/v'+release.version+'/'+file+'"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg>Stáhnout pro '+(id==='mac'?'Mac · ZIP':'Windows · EXE')+'</a>'
-   installGuide(id,file,release.version)
-  }
-  p.textContent=''
- }catch{p.innerHTML='Stav vydání se nepodařilo načíst. <a class="action" href="https://panucitelcz.github.io/posel-smrti-c286ce6b/#stahnout">Otevřít stránku instalátorů online</a>'}
+// Starší odkazy z herního menu a ze záložek vedou na vysvětlení pauzy.
+function downloads(){
+ main.innerHTML='<div class="wrap">'+intro(title.stahnout,'Hra pro Windows a macOS teď není ke stažení. '+pauseDetail,'Posel smrti · Fanouškovský remaster')+
+  '<div class="row"><a class="btn fill" href="#animace">'+sym('Play')+' Prohlédnout ukázky</a>'+link('lokace','Porovnat lokace','Columns2')+'</div></div>'
 }
 $('#privacy-button').onclick=e=>{
  const panel=$('#privacy')
